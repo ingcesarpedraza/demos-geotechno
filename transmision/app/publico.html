@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070b11">
+  <title>Transmisión en vivo</title>
+  <link rel="stylesheet" href="publico.css">
+</head>
+<body>
+  <div class="fondo-luz" aria-hidden="true"><span class="fondo-luz__a"></span><span class="fondo-luz__b"></span></div>
+  <div id="fondo-marca" class="fondo-marca" aria-hidden="true" hidden>
+    <div class="fondo-marca__capa"><div class="fondo-marca__patron"></div></div>
+  </div>
+  <header id="encabezado" class="encabezado" hidden>
+    <div class="encabezado__centro">
+      <div id="logo-marco" class="encabezado__marca" hidden><img id="logo" class="encabezado__logo" alt=""></div>
+      <span class="encabezado__divisor" aria-hidden="true"></span>
+      <div class="encabezado__textos">
+        <h1 id="titulo" class="encabezado__titulo"></h1>
+        <span class="encabezado__etiqueta" id="subtitulo"></span>
+      </div>
+    </div>
+    <div class="encabezado__estado" id="estado-drones">
+      <span class="encabezado__pulso" aria-hidden="true"></span>
+      <span><b id="conteo-vivo">0</b> de <span id="conteo-total">0</span> drones en vivo</span>
+    </div>
+  </header>
+  <main id="mosaico" class="mosaico" aria-live="polite"></main>
+  <section id="aviso" class="aviso" hidden>
+    <div class="aviso__tarjeta">
+      <img id="aviso-logo" class="aviso__logo" alt="" hidden>
+      <svg class="aviso__dron" viewBox="0 0 64 64" aria-hidden="true"><use href="#icono-dron"/></svg>
+      <h1 id="aviso-titulo" class="aviso__titulo"></h1>
+      <p id="aviso-texto" class="aviso__texto"></p>
+    </div>
+  </section>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="icono-dron" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="14" cy="14" r="8.5" class="helice"/><circle cx="50" cy="14" r="8.5" class="helice"/>
+        <circle cx="14" cy="50" r="8.5" class="helice"/><circle cx="50" cy="50" r="8.5" class="helice"/>
+        <path d="M20.5 20.5l6 6M43.5 20.5l-6 6M20.5 43.5l6-6M43.5 43.5l-6-6"/>
+        <rect x="25" y="25" width="14" height="14" rx="4"/>
+        <circle cx="32" cy="32" r="2.2" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="icono-bateria" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="20" width="46" height="26" rx="5"/><path d="M57 28v10"/><path d="M14 28v10M22 28v10M30 28v10"/>
+      </g>
+    </symbol>
+    <symbol id="icono-clima" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M46 44H20a12 12 0 1 1 3.6-23.4A15 15 0 0 1 52 26a9 9 0 0 1-6 18z"/><path d="M22 52l-3 6M34 52l-3 6M46 52l-3 6"/>
+      </g>
+    </symbol>
+    <symbol id="icono-reubicacion" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 58s-17-15-17-28a17 17 0 0 1 34 0c0 13-17 28-17 28z"/><circle cx="32" cy="30" r="6"/>
+      </g>
+    </symbol>
+    <symbol id="icono-breve" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><circle cx="32" cy="32" r="24"/><path d="M26 23v18M38 23v18"/></g>
+    </symbol>
+    <symbol id="icono-fin" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 58V8M14 10h34l-6 10 6 10H14"/></g>
+    </symbol>
+    <symbol id="icono-sinDron" viewBox="0 0 64 64">
+      <use href="#icono-dron" opacity=".55"/>
+    </symbol>
+    <symbol id="icono-ubicacion" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/>
+      <circle cx="12" cy="9.5" r="2.6" fill="currentColor"/>
+    </symbol>
+  </svg>
+  <template id="plantilla-casilla">
+    <section class="casilla" data-estado="espera">
+      <div class="casilla__cabeza">
+        <svg class="casilla__pin" viewBox="0 0 24 24" aria-hidden="true"><use href="#icono-ubicacion"/></svg>
+        <h2 class="casilla__nombre"></h2>
+      </div>
+      <div class="casilla__marco" tabindex="0" title="Doble clic: pantalla completa">
+        <video class="casilla__video" muted playsinline autoplay disablepictureinpicture></video>
+        <div class="casilla__espera">
+          <div class="cortinilla__contenido">
+            <svg class="cortinilla__icono" viewBox="0 0 64 64" aria-hidden="true"><use href="#icono-dron"/></svg>
+            <div class="cortinilla__animacion" aria-hidden="true">
+<svg class="anim anim--bateria" viewBox="0 0 160 100">
+  <g class="dron-cuerpo">
+    <path d="M80 46L46 20M80 46L114 20M80 46L46 74M80 46L114 74" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+    <g fill="currentColor"><circle cx="46" cy="20" r="4.2"/><circle cx="114" cy="20" r="4.2"/><circle cx="46" cy="74" r="4.2"/><circle cx="114" cy="74" r="4.2"/></g>
+    <g class="helices" fill="currentColor" opacity=".5">
+      <ellipse class="aspa a0" cx="46" cy="20" rx="16" ry="2.8"/><ellipse class="aspa a1" cx="114" cy="20" rx="16" ry="2.8"/>
+      <ellipse class="aspa a1" cx="46" cy="74" rx="16" ry="2.8"/><ellipse class="aspa a0" cx="114" cy="74" rx="16" ry="2.8"/>
+    </g>
+    <rect x="57" y="24" width="46" height="48" rx="11" fill="#0b1018" stroke="currentColor" stroke-width="3"/>
+    <circle cx="80" cy="31" r="2.6" fill="currentColor"/>
+    <rect x="61.5" y="44" width="37" height="24" rx="5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.5" opacity=".5"/>
+  </g>
+  <g class="bat-vieja">
+    <rect x="62" y="45" width="36" height="22" rx="4.5" fill="#0b1018" stroke="currentColor" stroke-width="2.4"/>
+    <rect x="74" y="42.5" width="12" height="3" rx="1.2" fill="currentColor"/>
+    <path d="M70.5 48.5l-4 6.2h3.6l-1.8 5 4.9-6.6h-3.6z" fill="currentColor"/>
+    <circle cx="79" cy="56" r="2.1" fill="#f87171"/><circle cx="84" cy="56" r="2.1" fill="currentColor" opacity=".25"/><circle cx="88.5" cy="56" r="2.1" fill="currentColor" opacity=".25"/><circle cx="93" cy="56" r="2.1" fill="currentColor" opacity=".25"/>
+  </g>
+  <g class="bat-nueva">
+    <rect x="62" y="45" width="36" height="22" rx="4.5" fill="#0b1018" stroke="currentColor" stroke-width="2.4"/>
+    <rect x="74" y="42.5" width="12" height="3" rx="1.2" fill="currentColor"/>
+    <path d="M70.5 48.5l-4 6.2h3.6l-1.8 5 4.9-6.6h-3.6z" fill="currentColor"/>
+    <g fill="#86efac"><circle class="luz l1" cx="79" cy="56" r="2.1"/><circle class="luz l2" cx="84" cy="56" r="2.1"/><circle class="luz l3" cx="88.5" cy="56" r="2.1"/><circle class="luz l4" cx="93" cy="56" r="2.1"/></g>
+  </g>
+  <circle class="listo" cx="80" cy="56" r="18" fill="none" stroke="#86efac" stroke-width="2"/>
+</svg>
+<svg class="anim anim--clima" viewBox="0 0 160 100">
+  <path class="nube-atras" d="M64 40H34a10 10 0 1 1 3-19.6A13 13 0 0 1 61 24a8 8 0 0 1 3 16z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2.4" stroke-opacity=".45"/>
+  <path class="rayo" d="M92 60l-9 14h9l-7 15" fill="none" stroke="#fde68a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".9"><line class="gota" style="animation-delay:0s;animation-duration:0.85s" x1="60" y1="66" x2="57" y2="73"/><line class="gota" style="animation-delay:0.45s;animation-duration:0.97s" x1="72" y1="66" x2="69" y2="73"/><line class="gota" style="animation-delay:0.2s;animation-duration:1.09s" x1="84" y1="66" x2="81" y2="73"/><line class="gota" style="animation-delay:0.7s;animation-duration:0.85s" x1="96" y1="66" x2="93" y2="73"/><line class="gota" style="animation-delay:0.35s;animation-duration:0.97s" x1="108" y1="66" x2="105" y2="73"/><line class="gota" style="animation-delay:0.85s;animation-duration:1.09s" x1="66" y1="66" x2="63" y2="73"/><line class="gota" style="animation-delay:0.6s;animation-duration:0.85s" x1="90" y1="66" x2="87" y2="73"/><line class="gota" style="animation-delay:0.1s;animation-duration:0.97s" x1="102" y1="66" x2="99" y2="73"/></g>
+  <path class="nube" d="M114 62H64a17 17 0 1 1 4.9-33.3A22 22 0 0 1 109 35a13.5 13.5 0 0 1 5 27z" fill="#0b1018" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/>
+  <g class="viento" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".55">
+    <path class="v1" d="M120 40h18a4 4 0 1 0-4-4"/><path class="v2" d="M124 50h22"/>
+  </g>
+</svg>
+<svg class="anim anim--reubicacion" viewBox="0 0 160 100">
+  <rect x="6" y="6" width="148" height="88" rx="10" fill="#0b1018" fill-opacity=".35" stroke="currentColor" stroke-width="1.4" stroke-opacity=".22"/>
+  <g fill="none" stroke="currentColor" stroke-linecap="round" opacity=".14">
+    <path d="M6 30c30-8 52 6 80-2s50-6 68 0" stroke-width="4"/><path d="M50 6c6 30-4 58 8 88" stroke-width="3"/><path d="M6 80c34-6 70 4 148-10" stroke-width="2"/><path d="M110 6c-6 26 4 60-2 88" stroke-width="2"/>
+  </g>
+  <path d="M32 70C58 26 98 92 128 38" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" opacity=".35"/>
+  <path class="trazo" d="M32 70C58 26 98 92 128 38" pathLength="100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <g class="pin-viejo"><path d="M32 70s-8-7-8-14a8 8 0 0 1 16 0c0 7-8 14-8 14z" fill="currentColor" opacity=".45"/><circle cx="32" cy="56" r="3" fill="#0b1018"/></g>
+  <ellipse class="impacto" cx="128" cy="39" rx="10" ry="3" fill="none" stroke="currentColor" stroke-width="2"/>
+  <g class="pin"><path d="M128 38s-11-9-11-19a11 11 0 0 1 22 0c0 10-11 19-11 19z" fill="currentColor"/><circle cx="128" cy="19" r="4.2" fill="#0b1018"/></g>
+  <g class="viajero">
+    <path d="M-9 -9L9 9M9 -9L-9 9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    <g fill="currentColor" opacity=".55"><ellipse class="aspa a0" cx="-9" cy="-9" rx="7" ry="1.5"/><ellipse class="aspa a1" cx="9" cy="-9" rx="7" ry="1.5"/><ellipse class="aspa a1" cx="-9" cy="9" rx="7" ry="1.5"/><ellipse class="aspa a0" cx="9" cy="9" rx="7" ry="1.5"/></g>
+    <g fill="currentColor"><circle cx="-9" cy="-9" r="1.8"/><circle cx="9" cy="-9" r="1.8"/><circle cx="-9" cy="9" r="1.8"/><circle cx="9" cy="9" r="1.8"/></g>
+    <rect x="-5.5" y="-5.5" width="11" height="11" rx="3" fill="#0b1018" stroke="currentColor" stroke-width="1.8"/>
+    <circle class="led" r="1.5" fill="#fde68a"/>
+  </g>
+</svg>
+<svg class="anim anim--breve" viewBox="0 0 160 100">
+  <g stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".35"><line x1="80" y1="13" x2="80" y2="7"/><line x1="90.1" y1="12.3" x2="91.1" y2="8.5"/><line x1="99.5" y1="16.2" x2="101.5" y2="12.8"/><line x1="107.6" y1="22.4" x2="110.4" y2="19.6"/><line x1="113.8" y1="30.5" x2="117.2" y2="28.5"/><line x1="117.7" y1="39.9" x2="121.5" y2="38.9"/><line x1="117" y1="50" x2="123" y2="50"/><line x1="117.7" y1="60.1" x2="121.5" y2="61.1"/><line x1="113.8" y1="69.5" x2="117.2" y2="71.5"/><line x1="107.6" y1="77.6" x2="110.4" y2="80.4"/><line x1="99.5" y1="83.8" x2="101.5" y2="87.2"/><line x1="90.1" y1="87.7" x2="91.1" y2="91.5"/><line x1="80" y1="87" x2="80" y2="93"/><line x1="69.9" y1="87.7" x2="68.9" y2="91.5"/><line x1="60.5" y1="83.8" x2="58.5" y2="87.2"/><line x1="52.4" y1="77.6" x2="49.6" y2="80.4"/><line x1="46.2" y1="69.5" x2="42.8" y2="71.5"/><line x1="42.3" y1="60.1" x2="38.5" y2="61.1"/><line x1="43" y1="50" x2="37" y2="50"/><line x1="42.3" y1="39.9" x2="38.5" y2="38.9"/><line x1="46.2" y1="30.5" x2="42.8" y2="28.5"/><line x1="52.4" y1="22.4" x2="49.6" y2="19.6"/><line x1="60.5" y1="16.2" x2="58.5" y2="12.8"/><line x1="69.9" y1="12.3" x2="68.9" y2="8.5"/></g>
+  <circle cx="80" cy="50" r="31" fill="#0b1018" fill-opacity=".5" stroke="currentColor" stroke-width="5" stroke-opacity=".16"/>
+  <circle class="arco" cx="80" cy="50" r="31" pathLength="100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" transform="rotate(-90 80 50)"/>
+  <g class="punta"><circle cx="80" cy="19" r="4.6" fill="#fff"/><circle cx="80" cy="19" r="8" fill="currentColor" opacity=".3"/></g>
+  <g class="barras" fill="currentColor"><rect x="69" y="37" width="8" height="26" rx="3"/><rect x="83" y="37" width="8" height="26" rx="3"/></g>
+</svg>
+<svg class="anim anim--fin" viewBox="0 0 160 100">
+  <g class="estrellas" fill="#fde68a"><circle class="e1" cx="40" cy="22" r="1.6"/><circle class="e2" cx="104" cy="16" r="1.3"/><circle class="e3" cx="128" cy="30" r="1.6"/><circle class="e4" cx="62" cy="12" r="1.1"/></g>
+  <g class="rayos" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="52.6" y1="58.5" x2="45.7" y2="54.5"/><line x1="62.5" y1="48.6" x2="58.5" y2="41.7"/><line x1="76" y1="45" x2="76" y2="37"/><line x1="89.5" y1="48.6" x2="93.5" y2="41.7"/><line x1="99.4" y1="58.5" x2="106.3" y2="54.5"/></g>
+  <path class="sol" d="M54 72a22 22 0 0 1 44 0z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="3"/>
+  <path d="M12 72h136" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <path d="M20 79h26M60 79h40M112 79h28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".35"/>
+  <path d="M24 72V30" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <path class="bandera" d="M24 31c8-4 14 4 24 0v15c-10 4-16-4-24 0z" fill="currentColor"/>
+  <ellipse cx="122" cy="88" rx="20" ry="5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+  <path d="M117 86v4M127 86v4M117 88h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  <g class="aterriza"><path d="M-12 -12L12 12M12 -12L-12 12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><g transform="translate(-12 -12)"><ellipse class="aspa a0" rx="9.4" ry="1.9" fill="currentColor" opacity=".55"/><circle r="2.4" fill="currentColor"/></g><g transform="translate(12 -12)"><ellipse class="aspa a1" rx="9.4" ry="1.9" fill="currentColor" opacity=".55"/><circle r="2.4" fill="currentColor"/></g><g transform="translate(-12 12)"><ellipse class="aspa a0" rx="9.4" ry="1.9" fill="currentColor" opacity=".55"/><circle r="2.4" fill="currentColor"/></g><g transform="translate(12 12)"><ellipse class="aspa a1" rx="9.4" ry="1.9" fill="currentColor" opacity=".55"/><circle r="2.4" fill="currentColor"/></g><rect x="-5.8" y="-4.8" width="11.5" height="9.6" rx="2.6" fill="#0b1018" stroke="currentColor" stroke-width="1.9"/><circle class="led" cy="0.2" r="1.7" fill="#fde68a"/></g>
+</svg>
+</div>
+            <p class="casilla__texto-espera">Esperando transmisión</p>
+            <p class="casilla__subtexto">La transmisión inicia en breve</p>
+            <span class="cortinilla__ubicacion"></span>
+          </div>
+        </div>
+        <span class="casilla__hud" aria-hidden="true"></span>
+        <div class="casilla__aviso" aria-hidden="true">
+          <span class="casilla__giro"></span> Restableciendo la imagen
+        </div>
+        <span class="casilla__envivo">EN VIVO</span>
+        <span class="casilla__nombre-completa"></span>
+        <span class="casilla__piloto" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span></span></span>
+        <button type="button" class="casilla__ampliar" title="Pantalla completa" aria-label="Pantalla completa">
+          <svg class="icono-ampliar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <svg class="icono-reducir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+        </button>
+        <pre class="casilla__debug" hidden></pre>
+      </div>
+    </section>
+  </template>
+  <script src="servidor.js"></script>
+  <script src="conexion.js"></script>
+  <script src="publico.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0e1116">
+  <title>Control de cortinillas</title>
+  <link rel="stylesheet" href="control.css">
+</head>
+<body>
+  <main class="control" id="control">
+    <div class="cargando"><span class="giro"></span></div>
+  </main>
+  <div id="confirmar" class="confirmar" hidden role="dialog" aria-modal="true" aria-labelledby="confirmar-titulo">
+    <div class="confirmar__caja">
+      <div class="confirmar__icono" id="confirmar-icono"></div>
+      <h2 id="confirmar-titulo"></h2>
+      <p id="confirmar-texto"></p>
+      <div class="confirmar__botones">
+        <button type="button" class="confirmar__no" id="confirmar-no">Cancelar</button>
+        <button type="button" class="confirmar__si" id="confirmar-si">Sí, aplicar</button>
+      </div>
+    </div>
+  </div>
+  <div id="aviso" class="aviso" hidden></div>
+  <script src="servidor.js"></script>
+  <script src="conexion.js"></script>
+  <script src="control.js"></script>
+</body>
+</html>
