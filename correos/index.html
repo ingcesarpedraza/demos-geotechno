@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Ventas por correo · Demostración</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23113c66'/%3E%3Cg fill='none' stroke='%23e5b225' stroke-width='2.2' stroke-linejoin='round'%3E%3Crect x='6' y='9' width='20' height='14' rx='2'/%3E%3Cpath d='M6.5 10.500L16 18l9.500-7.500'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Roboto;src:url(../checklist/app/assets/assets/fonts/roboto-regular.ttf);font-weight:400}
+@font-face{font-family:Roboto;src:url(../checklist/app/assets/assets/fonts/roboto-bold.ttf);font-weight:700}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Roboto,system-ui,sans-serif;color:#10283f;background:#f3f6f9;
+ background-image:linear-gradient(135deg,rgba(27,92,158,.07) 25%,transparent 25.2%),linear-gradient(225deg,rgba(27,92,158,.05) 30%,transparent 30.2%),linear-gradient(315deg,rgba(229,178,37,.07) 18%,transparent 18.2%)}
+.hoja{height:100%;min-height:620px;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) auto;gap:16px 40px;padding:16px 36px 18px;max-width:1760px;margin:auto}
+.cabeza{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 28px}
+.volver{display:inline-flex;align-items:center;min-height:36px;color:#1b5c9e;text-decoration:none;font-weight:700;font-size:15px}
+.volver:hover{text-decoration:underline}
+h1{font-size:clamp(26px,2.4vw,36px);line-height:1.1;margin:0;letter-spacing:-.02em}
+.intro{font-size:16px;line-height:1.5;color:#46566a;margin:6px 0 0;max-width:62ch}
+.pest{display:flex;gap:4px;padding:4px;background:#dfe7ef;border-radius:12px}
+.pest button{font:700 15px Roboto,sans-serif;color:#37506a;background:none;border:0;border-radius:9px;min-height:44px;padding:0 18px;cursor:pointer;transition:background .2s,color .2s}
+.pest button:hover{color:#10283f}.pest button[aria-selected=true]{background:#fff;color:#113c66;box-shadow:0 1px 3px rgba(16,40,63,.18)}
+.solo-cel{display:none}
+.btn{font:700 15px Roboto,sans-serif;color:#113c66;background:#fff;border:1.5px solid #1b5c9e;border-radius:10px;min-height:46px;padding:0 18px;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:#e9eff5}.btn:active{transform:scale(.98)}
+.btn:focus-visible,.volver:focus-visible,.pest button:focus-visible{outline:3px solid #e5b225;outline-offset:3px}
+.pantalla,.celular{min-width:0;min-height:0}
+.pantalla{display:grid;place-items:start center}
+.monitor{position:relative;overflow:hidden;background:#070b11;border-radius:16px;border:9px solid #14181d;box-shadow:0 0 0 1px #3b4248,0 26px 46px -24px rgba(16,40,63,.6)}
+.monitor iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#070b11}
+.celular{grid-area:1/2/-1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.aparato{position:relative;overflow:hidden;border-radius:34px;border:8px solid #14181d;background:#0b0d11;box-shadow:0 0 0 1px #4a5057,0 26px 46px -24px rgba(16,40,63,.6)}
+.aparato iframe{position:absolute;left:0;top:0;width:390px;border:0;transform-origin:0 0;background:#0b0d11}
+.celular p{margin:0;font-size:14px;line-height:1.4;color:#46566a;text-align:center;max-width:300px}.celular p b{color:#10283f}
+.pie{display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px;margin:0;font-size:14.5px;line-height:1.45;color:#46566a}
+.pie ul{display:flex;flex-wrap:wrap;gap:6px 30px;list-style:none;margin:0;padding:0;flex:1}
+.pie b{color:#10283f}.pie .nota{flex-basis:100%;font-size:13.5px;margin:0;color:#5b6b7d}
+.btn.fuerte{background:#113c66;border-color:#113c66;color:#fff}.btn.fuerte:hover{background:#1b5c9e}
+.btn.pide,.tira button.pide{background:#e5b225;border-color:#e5b225;color:#10283f}
+.botones{display:flex;flex-wrap:wrap;gap:10px}
+.falta{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center;background:#0b0f15;color:#c3ccd6;font-size:16px;line-height:1.5}
+.falta[hidden]{display:none}.falta b{color:#fff;font-size:21px;line-height:1.25}.falta span{max-width:34ch}.falta .btn{margin-top:8px}
+.aparato .falta{font-size:14.5px}.aparato .falta b{font-size:18px}
+.quien{display:flex;align-items:center;gap:8px;font-size:14px;color:#46566a}.quien[hidden]{display:none}
+.quien select{font:700 14px Roboto,sans-serif;color:#113c66;background:#fff;border:1px solid #b9c8d6;border-radius:9px;min-height:40px;padding:0 8px;max-width:210px}
+.pasos b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#dfe7ef;color:#113c66;font-size:13px;margin-right:8px}
+.pasos li{display:flex;align-items:center}.pasos li.ya{color:#1c6b48}.pasos li.ya b{background:#1c6b48;color:#fff}
+.pasos li.sigue{color:#10283f;font-weight:700}.pasos li.sigue b{background:#e5b225;color:#10283f}
+[hidden]{display:none!important}
+.tira{display:none}
+@media(max-width:1100px){
+ html,body{height:100dvh;overflow:hidden}
+ .hoja{display:flex;flex-direction:column;gap:0;padding:0;height:100dvh;min-height:0}
+ .cabeza>div:nth-child(2),.pie{display:none}
+ .cabeza{flex:none;display:block}
+ .tira{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:env(safe-area-inset-top) 14px 0;background:#113c66}
+ .tira span{display:flex;gap:16px}.tira button{border-radius:8px!important;padding:0 8px!important}
+ .tira a,.tira button{color:#fff;background:none;border:0;font:700 14px Roboto,sans-serif;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+ .pest{margin:0;border-radius:0;padding:4px 6px}.pest button{flex:1;padding:0 6px;font-size:14px}
+ .solo-cel{display:block}.no-cel{display:none}
+ .pantalla,.celular{flex:1}
+ .monitor,.aparato{border:0;border-radius:0;box-shadow:none;width:100%!important;height:100%!important}
+ .aparato{flex:1;min-height:0}.celular{gap:0}.celular p{display:none}
+ .celular .btn{width:calc(100% - 24px);margin:10px 12px calc(10px + env(safe-area-inset-bottom))}
+ body[data-ver=celular] .pantalla,body:not([data-ver=celular]) .celular{display:none}
+}
+@media(prefers-reduced-motion:reduce){.btn,.pest button{transition:none}}
+/* ---- Ventas por correo */
+.pantalla{place-items:stretch}.monitor{width:100%;height:100%;border-radius:14px;background:#0d2c49}
+@media(min-width:1101px){.pest{display:none!important}}
+.vista{position:absolute;inset:0;display:flex}
+.app{background:#fff;color:#10283f}
+.app .panel{flex:1;min-width:0;overflow:auto;padding:22px 24px;scrollbar-width:thin;scrollbar-color:#b9c6d2 transparent;overscroll-behavior:contain;display:flex;flex-direction:column}.app .panel>*{flex:none}
+.app h2{font-size:27px;line-height:1.14;letter-spacing:-.015em;margin:0;text-wrap:balance}.app h3{font-size:15px;margin:15px 0 6px}
+.app button,.app input,.app select{font-family:inherit;color:inherit}.app button{cursor:pointer}.app .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.app :focus-visible,.telefono :focus-visible{outline:3px solid #e5b225;outline-offset:2px}
+.app .ayuda{margin:3px 0 0;font-size:15px;color:#4b5d6e}.app .error{margin:12px 0 0;color:#a82a1d;font-size:15px}.app .error:empty{display:none}
+.atras{align-self:flex-start;border:0;background:none;color:#1b5c9e!important;font-size:15px;font-weight:700;min-height:40px;padding:0;margin:-8px 0 2px}
+/* lado oscuro: la carta o los sobres */
+.lado{flex:0 0 50%;min-width:0;background:#0d2c49;color:#fff;display:flex;flex-direction:column;overflow:hidden}
+.lados{flex:none;display:flex;gap:4px;align-self:center;margin:14px 0 12px;padding:4px;background:#0a2037;border-radius:11px}.lados button{border:0;background:none;color:#c9dbeb;font-size:14.5px;font-weight:700;min-height:38px;padding:0 16px;border-radius:8px}.lados [aria-pressed=true]{background:#24527d;color:#fff}.lados button:hover{color:#fff}
+.app[data-p=perfil] .lados,.app[data-p=busca] .lados{visibility:hidden;height:0;margin:9px 0;padding:0;overflow:hidden}
+.carta,.campo{flex:1;min-height:0;flex-direction:column;display:none}.lado[data-v=carta] .carta,.lado[data-v=campo] .campo{display:flex}
+.cierra{display:none}
+.papel{flex:0 1 auto;min-height:0;overflow:auto;margin:0 20px;background:#fff;color:#222;border-radius:4px;padding:16px 20px;font:14.5px/1.48 Arial,Helvetica,sans-serif;box-shadow:0 18px 34px -16px rgba(0,0,0,.6);scrollbar-width:thin;scrollbar-color:#b9c6d2 transparent}
+.papel p{margin:0 0 10px}.papel .tit{margin-bottom:4px}.papel ul{margin:0 0 10px;padding-left:20px}.papel li{margin:0 0 2px}
+.sobre{display:grid;grid-template-columns:38px minmax(0,1fr);gap:1px 6px;margin:0 0 9px;font-size:13px;color:#5c6772}.sobre dd,.sobre dt{margin:0;overflow-wrap:anywhere}.papel .asunto{font-size:17px;line-height:1.3;font-weight:700;border-bottom:1px solid #dfe4e8;padding-bottom:10px;margin-bottom:12px}
+.papel .legal{margin:12px 0 0;font-size:13px;line-height:1.42;color:#666}
+.papel mark{background:#fdf0c4;color:inherit;border-radius:3px;padding:1px 2px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .2s}.papel mark:hover,.papel mark.foco{background:#f5cf57}.papel mark.cambia{animation:cambia 1.1s ease-out}@keyframes cambia{0%,35%{background:#f0bc2e}}
+.app .nota-c{flex:none;margin:12px 22px 16px;font-size:14.5px;line-height:1.42;min-height:42px;color:#c9dbeb;max-width:none;text-align:left}.nota-c.dice{color:#fff}
+.campo svg{flex:1;min-height:0;width:100%;padding:0 22px}.app[data-p=campana] .sobre-s{cursor:pointer}
+.sobre-s{transition:opacity .25s}.toque{fill:transparent}.cu{fill:#12395d;stroke:#5583ab;stroke-width:1}.so{fill:none;stroke:#5583ab;stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round}
+.enviado .cu{fill:#d6e5f3;stroke:#d6e5f3}.enviado .so{stroke:#5d86aa}.responde .cu{fill:#f0bc2e;stroke:#f0bc2e}.responde .so{stroke:#6b4a00;stroke-width:1.6}.fuera .cu{fill:none;stroke:#3c5f80;stroke-dasharray:3 2.500}.fuera .so{stroke:none}
+.sobre-s:hover .cu{stroke:#fff;stroke-width:2}.sale .cu,.sale .so{animation:sale .45s ease-out}.llega .cu,.llega .so{animation:llega .8s cubic-bezier(.2,.8,.3,1);transform-box:fill-box;transform-origin:center}@keyframes sale{from{transform:translateX(-14px);opacity:.2}}@keyframes llega{0%{transform:scale(1)}40%{transform:scale(1.7)}}
+.dia-s{font:500 13px Roboto,sans-serif;fill:#9fb9d0}.dia-s.hoy{fill:#fff;font-weight:700}
+.leyenda{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;padding:10px 16px 18px;font-size:14px;color:#dbe6f0}.k::before{content:'';display:inline-block;width:15px;height:11px;border-radius:2px;margin-right:7px;vertical-align:-1px;background:#12395d;box-shadow:inset 0 0 0 1px #5583ab}.k.e::before{background:#d6e5f3;box-shadow:none}.k.r::before{background:#f0bc2e;box-shadow:none}.k.f::before{background:none;box-shadow:none;border:1px dashed #7d9cb8;width:13px;height:9px}
+/* formulario */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.campo-t{display:block;font-size:15px;font-weight:700;min-width:0}.app .campo-t input,.app .campo-t select,.app .otra{display:block;width:100%;height:46px;margin-top:5px;font-size:16px;font-weight:400;border:1px solid #9fb0c0;border-radius:10px;background:#fff;padding:0 12px;outline-offset:0}.app input::placeholder{color:#64748a}
+.servicios{display:grid;gap:7px}.servicios input{margin-top:0!important}.app .otra{margin-top:8px}
+.fichas{display:flex;flex-wrap:wrap;gap:7px}.ficha{font-size:15px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #c3cfda;background:#fff}.ficha:hover{border-color:#1b5c9e;background:#f0f6fc}.app .ficha[aria-pressed=true]{background:#113c66;border-color:#113c66;color:#fff}
+.seg{display:flex;margin-top:5px;background:#e6ecf2;border-radius:11px;padding:4px}.seg button{flex:1;border:0;background:none;font-size:15px;min-height:38px;padding:0 8px;border-radius:8px}.seg [aria-pressed=true]{background:#fff;font-weight:700;box-shadow:0 1px 4px rgba(16,40,63,.2)}
+.app .panel.perfil{padding-bottom:0;scroll-padding-bottom:96px}.fija{position:sticky;bottom:0;z-index:2;background:#fff;margin:14px -4px 0;padding:8px 4px calc(16px + env(safe-area-inset-bottom))}.grande{min-height:52px;font-size:17px;width:100%}
+/* reunir */
+.cuenta{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin:14px 0 18px;font-size:18px;color:#4b5d6e}.cuenta strong{font-size:68px;line-height:1.05;letter-spacing:-.04em;color:#10283f;font-variant-numeric:tabular-nums}
+.etapas{list-style:none;margin:0;padding:0;display:grid;gap:15px}.etapas li{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;font-size:16px;color:#64748a}.etapas b{font-weight:500}.etapas i{width:20px;height:20px;border:2px solid #b9c6d2;border-radius:50%}.etapas span{font-variant-numeric:tabular-nums}.etapas .va{color:#10283f}.etapas .va b{font-weight:700}.etapas .va i{border-color:#1b5c9e;border-right-color:transparent;animation:gira .9s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}.etapas .ya{color:#10283f}.etapas .ya i{border-color:#1d6f42;background:#1d6f42 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E") center/14px no-repeat}
+/* campaña */
+.arriba{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.arriba .btn{flex:none}
+.numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0 0;border:1px solid #c3cfda;border-radius:12px;overflow:hidden}.numeros button{border:0;border-left:1px solid #dce4eb;background:#fff;text-align:left;padding:8px;display:flex;flex-direction:column}.numeros button:first-child{border:0}.numeros b{display:block;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}.numeros span{display:block;font-size:13.5px;line-height:1.2;color:#4b5d6e}.numeros button:hover{background:#f0f6fc}.numeros [aria-pressed=true]{background:#113c66!important;color:#fff!important}.numeros [aria-pressed=true] span{color:#d5e3f0}.numeros :focus-visible{outline-offset:-4px}
+.banda{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;background:#fdf3d5;border-radius:12px;padding:10px 10px 10px 16px;font-size:15px;line-height:1.35;min-height:66px;position:sticky;top:-14px;z-index:3}.banda p{margin:0;font-variant-numeric:tabular-nums}.banda p b{display:block}.banda .btn{flex:none}
+.lista-e{list-style:none;margin:6px 0 0;padding:0}.fila{display:flex;align-items:center;border-bottom:1px solid #dce4eb}.fila:hover{background:#f4f8fc}.fila.on{background:#e6eff8}
+.abre{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:58px;text-align:left;border:0;background:none;padding:7px 4px 7px 10px}.app .abre:focus-visible{outline-offset:-3px}.q{flex:1;min-width:0;display:block}.q b,.q small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.q b{font-size:15.5px}.q small{font-size:14px;color:#4b5d6e}.fila.responde .q small{white-space:normal;color:#10283f}.fila.responde .q b::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:#e5b225;margin-right:8px}.fila.fuera .q b{color:#4b5d6e;font-weight:500}
+.abre .h{flex:none;font-size:13.5px;color:#4b5d6e;font-variant-numeric:tabular-nums}
+.quita{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center;color:#6d7e8e!important}.quita:hover{color:#a82a1d!important}
+.nadie{padding:22px 6px;color:#4b5d6e;font-size:15.5px}.mas{padding:14px 0;text-align:center}
+/* celular */
+.telefono{position:absolute;left:0;top:0;width:390px;height:800px;transform-origin:0 0;background:#0f2f4f;color:#1d2733;font-size:16px;line-height:1.4}.telefono>div{position:absolute;inset:0;display:flex;flex-direction:column}
+.bloqueo{align-items:center;color:#fff;padding:78px 16px 40px;background:linear-gradient(165deg,#0f2f4f,#1b5c9e 75%,#5b8fc0)}.hora{font-size:84px;line-height:1;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.dia{font-size:18px;margin-top:6px;min-height:25px}.dia::first-letter{text-transform:uppercase}
+.avisos{width:100%;margin-top:40px;display:grid;gap:10px}.avisa{width:100%;text-align:left;border:0;border-radius:20px;background:rgba(255,255,255,.95);color:#1d2733;font:16px/1.35 Roboto,sans-serif;padding:13px 18px;cursor:pointer}.avisa:not(.vieja){animation:entra .5s cubic-bezier(.2,.8,.3,1)}.avisa *{display:block}.avisa small{font-size:13.5px;color:#4b5d6e}.avisa b{font-size:17px;margin:1px 0}.avisa span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}@keyframes entra{from{opacity:0;transform:translateY(-26px)}}.toque-t,.bloqueo>.toque{margin-top:auto;font-size:15px;text-align:center;max-width:26ch;color:#eaf2fa}
+.mail{background:#fff}.tope{flex:none;display:flex;align-items:center;gap:6px;padding:9px 8px;border-bottom:1px solid #e2e7ec;min-height:62px}.tope button{width:44px;height:44px;border:0;background:none;color:inherit;font:700 26px/1 Roboto,sans-serif;cursor:pointer;flex:none}.tope div{min-width:0}.tope b,.tope small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tope small{font-size:13.5px;color:#4b5d6e}
+.cuerpo-m{flex:1;min-height:0;overflow:auto;padding:22px 20px;border-top:5px solid #e5b225}.cuerpo-m .dice{font-size:21px;line-height:1.38;margin:0;color:#10283f;max-width:none;text-align:left}.cuerpo-m .quien-m{margin:10px 0 0;font-size:16px;color:#4b5d6e;text-align:left}
+.cuerpo-m dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:22px 0;padding:16px 0;border-block:1px solid #dce4eb;font-size:15.5px}.cuerpo-m dt{color:#4b5d6e}.cuerpo-m dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.idea{display:block;margin-left:auto;font:16px/1.35 Roboto,sans-serif;color:#113c66;background:#fff;border:1.5px solid #1b5c9e;border-radius:18px 18px 4px 18px;padding:11px 16px;cursor:pointer;text-align:left}.idea:hover{background:#eef5fc}.cuerpo-m .mio{margin:0 0 0 auto;width:fit-content;max-width:85%;background:#113c66;color:#fff;border-radius:18px 18px 4px 18px;padding:11px 16px;font-size:16px;text-align:left;overflow-wrap:anywhere}.cuerpo-m .demo{margin:8px 0 0;font-size:14px;color:#4b5d6e;text-align:right;max-width:none}
+.mail form{flex:none;display:flex;gap:8px;padding:10px 12px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #e2e7ec}.mail input{flex:1;min-width:0;height:46px;border:1px solid #9fb0c0;border-radius:23px;padding:0 18px;font:16px Roboto,sans-serif;color:inherit}.mail form button{width:46px;height:46px;border:0;border-radius:50%;background:#e5b225;cursor:pointer;display:grid;place-items:center}.mail form svg{width:21px;height:21px;fill:#10283f}
+.pest button.hay::after{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#d23b2f;margin-left:7px;vertical-align:1px}
+@media(min-width:1101px){.monitor{container-type:inline-size}
+@container(max-width:770px){.dos{grid-template-columns:1fr}.app .panel{padding:18px}.app h2{font-size:23px}.arriba .btn{padding:0 12px}.numeros{grid-template-columns:1fr 1fr}.numeros button{flex-direction:row;align-items:baseline;gap:7px;border:0;border-bottom:1px solid #dce4eb}.numeros button:nth-child(odd){border-right:1px solid #dce4eb}.numeros button:nth-child(n+3){border-bottom:0}.numeros b{font-size:20px}.banda{flex-direction:column;align-items:stretch;gap:9px;padding:12px}.abre .h{display:none}.papel{margin:0 14px;padding:14px 15px}.app .nota-c{margin:10px 16px 12px}.fila.responde .abre .h{display:none}}}
+@media(prefers-reduced-motion:reduce){.avisa,.etapas .va i,.papel mark.cambia,.sale .cu,.sale .so,.llega .cu,.llega .so{animation:none!important}.sobre-s{transition:none}}
+@media(max-width:1100px){.telefono p{display:block}.telefono{width:100%;height:100%;transform:none!important}.bloqueo{padding-top:44px}.monitor{border-radius:0}.app{flex-direction:column-reverse}.app .panel{padding:16px 16px calc(20px + env(safe-area-inset-bottom))}.lado{flex:0 0 33%}.dia-s{font-size:19px}.app[data-p=perfil] .lado{display:none}.lados{display:none}.campo svg{padding:14px 14px 0}.leyenda{padding:8px 10px 10px;font-size:13px;gap:2px 12px}
+ .app[data-p=campana] .lado[data-v=carta]{position:absolute;inset:0;z-index:6}.cierra{display:flex;align-items:center;flex:none;align-self:flex-start;border:0;background:none;color:#fff!important;font-size:15px;font-weight:700;min-height:48px;padding:0 16px}.papel{margin:0 14px;font-size:15.5px}
+ .app h2{font-size:24px}.ficha{min-height:44px}.numeros button{padding:8px}.numeros b{font-size:21px}.numeros span{font-size:13px}.cuenta strong{font-size:50px}.cuenta{margin:10px 0 14px}.etapas{gap:12px}}
+@media(max-width:460px){.dos:not(.bajo){grid-template-columns:1fr}.banda{gap:10px;padding-left:12px}.abre .h{font-size:13px}}
+</style>
+<script>if(/[?&]pase\b/.test(location.search))document.documentElement.className+=' pase'</script><style>.pase a[href*="/plataforma/"]{display:none!important}</style>
+</head>
+<body data-ver="programa">
+<main class="hoja">
+ <header class="cabeza">
+  <div class="tira"><a href="https://www.geotechnoingenieria.com.co/plataforma/">‹ Volver</a><span><button type="button" class="ejemplo">Ver ejemplo</button><button type="button" class="cero">Desde cero</button></span></div>
+  <div><a class="volver" href="https://www.geotechnoingenieria.com.co/plataforma/">‹ Volver a los productos</a>
+  <h1>Ventas por correo</h1>
+  <p class="intro">Le escribe a cada empresa un correo distinto y le avisa cuando una responde.</p></div>
+  <div class="pest" role="tablist" aria-label="Qué quiere ver">
+   <button type="button" role="tab" data-ver="programa">El programa</button>
+   <button type="button" role="tab" data-ver="celular" class="solo-cel">Su celular</button>
+  </div>
+ </header>
+ <section class="pantalla"><div class="monitor">
+  <div class="vista app"><div class="panel"></div><div class="lado" data-v="carta">
+   <div class="lados" role="group" aria-label="Qué mostrar"><button type="button" data-v="carta">El correo</button><button type="button" data-v="campo">Los envíos</button></div>
+   <div class="carta"><button type="button" class="cierra">‹ Volver a la lista</button><article class="papel" tabindex="0" aria-label="Correo para la empresa elegida"></article><p class="nota-c" aria-live="polite"></p></div>
+   <div class="campo"><svg viewBox="0 0 330 300" role="img" aria-label="Cada sobre es una empresa. Cada fila muestra los correos de un día."></svg><div class="leyenda"><span class="k">Por salir</span><span class="k e">Enviado</span><span class="k r">Respondió</span><span class="k f">No escribir más</span></div></div>
+  </div></div>
+ </div></section>
+ <section class="celular"><div class="aparato"><div class="telefono"></div></div>
+  <p><b>Su celular.</b> Ahí llega el aviso con los datos de la empresa.</p></section>
+ <footer class="pie">
+  <ul class="usos"><li><b>Compare:</b> toque dos empresas y vea cómo cambia el correo.</li><li><b>Envíe:</b> vea salir los de hoy.</li><li><b>Responda:</b> abra el aviso en el celular.</li></ul>
+  <ul class="pasos" hidden><li><b>1</b>Cuente qué vende</li><li><b>2</b>Apruebe los correos</li><li><b>3</b>Envíe y vea quién responde</li></ul>
+  <div class="botones"><button type="button" class="btn ejemplo">Ver el ejemplo</button><button type="button" class="btn fuerte cero">Crear desde cero</button></div>
+  <p class="nota">Las empresas y sus respuestas son inventadas: cuántas respondan de verdad depende de lo que usted ofrezca. No se envía ningún correo y nada de lo que escriba se guarda. Aquí un día pasa en segundos.</p>
+ </footer>
+</main>
+<script>
+/* Ventas por correo: empresas, textos y respuestas. Todo es inventado y vive solo en esta página.
+   El ritmo y las reglas son los del programa real: 20 al día la primera semana, 50 la segunda, de 8 a 5. */
+(function(){
+'use strict';
+var DIAS=['lunes','martes','miércoles','jueves','viernes'],ETAPA=5,RITMO=[20,50,100];
+var CIUDADES=['Bogotá','Medellín','Cali','Barranquilla','Bucaramanga','Cartagena','Pereira','Manizales','Ibagué','Villavicencio'];
+var N1='Vel,Tar,Mon,Cal,Ber,Sol,Lum,Ori,Zar,Quin,Fer,Dal,Bri,Cor,Gal,Pal'.split(','),N2='mora,denza,quira,landa,teca,nova,sierra,monte,briga,cera,lisa,vera,tana,doro'.split(',');
+var P1='Laura,Carlos,Ana,Miguel,Sofía,Diego,Paula,Natalia,Julián,Marcela'.split(','),P2='Gómez,Ruiz,Torres,Castro,Vargas,Méndez,Ortega,Suárez,Duarte,Peña'.split(',');
+/* Cada tema: w = lo que dice la página web, h = por qué se le escribe, p = frase que lo une, q = pregunta final. [usted|tú] */
+var GRUPOS={
+conjuntos:{nombre:'Administradoras de conjuntos',n:148,raices:['Administradora','Administraciones','Gestión PH','Copropiedades'],general:'administra copropiedades en {ciudad}',temas:[
+ {t:'Varios edificios',w:'administramos edificios y conjuntos',h:'administra varios edificios',p:'Con tantos a cargo, un proveedor que responda rápido ahorra tiempo.',q:'¿Alguno de [sus|tus] edificios lo necesita ahora?'},
+ {t:'Obras de mantenimiento',w:'mantenimiento de fachadas y zonas comunes',h:'se encarga de obras de mantenimiento',p:'Antes de contratar conviene comparar con calma.',q:'¿[Tiene|Tienes] alguna obra pendiente?'},
+ {t:'Asambleas y presupuestos',w:'preparación de asambleas y presupuestos',h:'prepara asambleas y presupuestos',p:'Una cotización clara facilita que el consejo decida.',q:'¿[Quiere|Quieres] una para la próxima asamblea?'}]},
+constructoras:{nombre:'Constructoras',n:156,raices:['Constructora','Construcciones','Obras Civiles','Promotora'],general:'construye en {ciudad}',temas:[
+ {t:'Vivienda',w:'proyectos de vivienda y apartamentos',h:'construye proyectos de vivienda',p:'En una obra, el retraso de un proveedor cuesta caro.',q:'¿[Tiene|Tienes] un proyecto por empezar?'},
+ {t:'Obra civil',w:'pavimentos, redes y puentes',h:'hace obra civil',p:'En esas obras los plazos no dan espera.',q:'¿[Está|Estás] preparando alguna obra?'},
+ {t:'Remodelaciones',w:'remodelación de oficinas y locales',h:'remodela oficinas y locales',p:'En esos trabajos se necesita a alguien que llegue el día acordado.',q:'¿[Tiene|Tienes] una remodelación en curso?'}]},
+restaurantes:{nombre:'Restaurantes',n:164,raices:['Restaurante','Parrilla','Cocina','Asadero'],general:'atiende público en {ciudad}',temas:[
+ {t:'Domicilios',w:'pida a domicilio',h:'atiende domicilios',p:'Cuando crecen los pedidos, cada demora se nota.',q:'¿Hay algo que [quiera|quieras] mejorar ahí?'},
+ {t:'Eventos',w:'eventos y celebraciones',h:'recibe eventos y celebraciones',p:'En un evento todo tiene que estar listo a la hora.',q:'¿[Tiene|Tienes] uno pronto?'},
+ {t:'Varias sedes',w:'visite nuestras sedes',h:'tiene varias sedes',p:'Un solo proveedor para todas simplifica las compras.',q:'¿Quién se encarga de ese tema?'}]},
+hoteles:{nombre:'Hoteles',n:128,raices:['Hotel','Hostal','Posada','Hotel Boutique'],general:'recibe huéspedes en {ciudad}',temas:[
+ {t:'Salones para eventos',w:'salones para eventos',h:'ofrece salones para eventos',p:'En un evento todo tiene que estar listo a la hora.',q:'¿[Tiene|Tienes] uno pronto?'},
+ {t:'Turismo familiar',w:'planes para familias',h:'recibe familias',p:'En temporada alta todo se necesita más rápido.',q:'¿Ya [tiene|tienes] lista la próxima temporada?'},
+ {t:'Viajes de trabajo',w:'tarifas para empresas',h:'recibe viajeros de empresas',p:'Ese huésped vuelve cuando todo funciona bien.',q:'¿Hay algo que [quiera|quieras] mejorar para ellos?'}]},
+clinicas:{nombre:'Clínicas y consultorios',n:142,raices:['Clínica','Centro Médico','Consultorios','Odontología'],general:'atiende pacientes en {ciudad}',temas:[
+ {t:'Varias sedes',w:'conozca nuestras sedes',h:'tiene varias sedes',p:'Un solo proveedor para todas simplifica las compras.',q:'¿Quién se encarga de ese tema?'},
+ {t:'Atención todos los días',w:'atención de lunes a domingo',h:'atiende todos los días',p:'Sin días de cierre, cualquier trabajo hay que programarlo bien.',q:'¿Qué horario les sirve más?'},
+ {t:'Convenios con empresas',w:'convenios con empresas',h:'tiene convenios con empresas',p:'Con más pacientes, cada detalle cuenta.',q:'¿Hay algo que [quiera|quieras] mejorar este semestre?'}]},
+colegios:{nombre:'Colegios',n:136,raices:['Colegio','Gimnasio','Liceo','Jardín Infantil'],general:'educa niños y jóvenes en {ciudad}',temas:[
+ {t:'Matrículas abiertas',w:'matrículas abiertas',h:'tiene matrículas abiertas',p:'Es buen momento para dejar todo listo antes de clases.',q:'¿Qué les falta para empezar el año?'},
+ {t:'Ruta y comedor',w:'ruta escolar y comedor',h:'ofrece ruta y comedor',p:'Son servicios en los que no se puede fallar.',q:'¿Hay algo que [quiera|quieras] mejorar ahí?'},
+ {t:'Deportes',w:'escuelas deportivas en la tarde',h:'tiene escuelas deportivas',p:'Las instalaciones se usan todo el día y se nota.',q:'¿[Tiene|Tienes] algún arreglo pendiente?'}]}};
+var OTRAS={n:140,general:'atiende en {ciudad}',temas:[
+ {t:'Varias sedes',w:'visite nuestras sedes',h:'tiene varias sedes',p:'Un solo proveedor para todas simplifica las compras.',q:'¿Quién se encarga de ese tema?'},
+ {t:'Pedidos en línea',w:'haga su pedido en línea',h:'recibe pedidos en línea',p:'Cuando crecen los pedidos, cada demora se nota.',q:'¿Hay algo que [quiera|quieras] mejorar ahí?'},
+ {t:'Atiende empresas',w:'atendemos empresas',h:'atiende a otras empresas',p:'Esos clientes esperan que todo llegue a tiempo.',q:'¿[Tiene|Tienes] alguna entrega importante pronto?'}]};
+var EJEMPLO={empresa:'Techos Lunavela',nombre:'Andrés Rincón',ciudad:'Bogotá',servicios:['Impermeabilización de cubiertas','Arreglo de goteras','Mantenimiento de techos'],grupo:'conjuntos',otro:'',trato:0};
+/* Qué pasa con cada correo: puesto dentro de su día. Son ejemplos, no una promesa de resultados. */
+var SI=[[6],[3,15],[11],[8,17],[12],[9,31],[4]],LUEGO=[[],[9],[],[],[4],[22],[]],BAJA=[[14],[],[5],[],[],[20],[]],REBOTE=[[],[12],[],[2],[],[40],[]];
+var RESP=['Buenos días, {n}. Sí nos interesa. ¿Nos puede enviar una cotización?','Hola, {n}. Justo estamos revisando ese tema. ¿Podemos hablar el jueves en la mañana?','Buenas tardes. ¿Cuánto cuesta el servicio de {s}?','{v}','Gracias por escribir. Se lo pasé a la persona encargada. ¿A qué número lo puede llamar?','Hola. Nos gustaría conocer más. ¿Han trabajado con empresas como la nuestra?'];
+var E;
+
+function llano(t){return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'')}
+function azar(s){return function(){s=s+0x6d2b79f5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function semilla(t){var h=2166136261;for(var i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619);return h|0}
+function mayus(t){return t.charAt(0).toUpperCase()+t.slice(1)}
+function minus(t){return /^.[A-ZÁÉÍÓÚÑ]/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1)}
+function singular(p){p=p.trim().split(/\s+/)[0]||'Empresa';p=/iones$/i.test(p)?p.replace(/iones$/i,'ión'):/enes$/i.test(p)?p.replace(/enes$/i,'én'):/[^b][lrdz]es$/i.test(p)?p.slice(0,-2):p.replace(/s$/i,'');return mayus(p.toLowerCase())}
+function grupo(p){if(p.grupo!=='otras')return GRUPOS[p.grupo]||GRUPOS.conjuntos;var g=Object.create(OTRAS);g.nombre=mayus(p.otro.trim()||'Otras empresas');g.raices=[singular(p.otro||'Empresas')];return g}
+function quiere(t,trato){return t.replace(/\[([^|\]]*)\|([^\]]*)\]/g,trato?'$2':'$1')}
+function limite(d){return RITMO[Math.min(RITMO.length-1,d/ETAPA|0)]}
+function dia(d){return DIAS[d%5]}
+function hora(m){var h=m/60|0,x=('0'+(m%60)).slice(-2);return(h%12||12)+':'+x+(h<12?' a. m.':' p. m.')}
+
+function empresas(p){
+ var g=grupo(p),r=azar(semilla(p.grupo+g.nombre+p.ciudad)),de=function(l){return l[r()*l.length|0]},ya={},out=[],d=0,k=0,n=0,otras=CIUDADES.filter(function(c){return c!==p.ciudad});
+ while(out.length<g.n){
+  var marca=de(N1)+de(N2);if(ya[marca])continue;ya[marca]=1;
+  var i=out.length,raiz=de(g.raices),cerca=r()<(i<60?.6:.22),tema=r()<.76?de(g.temas):null,per=r()<.3,quien=de(P1)+' '+de(P2),dom=llano(marca)+'.example';
+  if(k===limite(d)){d++;k=0}
+  out.push({i:i,marca:marca,nombre:raiz+' '+marca,ciudad:cerca?p.ciudad:de(otras),cerca:cerca,tema:tema,persona:per?quien:'',quien:quien,
+   correo:(per?llano(quien.split(' ')[0])+'.'+llano(quien.split(' ')[1]):de(['contacto','gerencia','info','administracion']))+'@'+dom,
+   tel:'300 000 '+String(1000+i*37%9000),d:d,k:k,st:'espera',min:0,resp:0,
+   fin:SI[d]&&SI[d].indexOf(k)>=0?'responde':LUEGO[d]&&LUEGO[d].indexOf(k)>=0?'luego':BAJA[d]&&BAJA[d].indexOf(k)>=0?'baja':REBOTE[d]&&REBOTE[d].indexOf(k)>=0?'rebote':''});if(out[i].fin==='responde')out[i].resp=n++%RESP.length;k++}
+ return out}
+
+/* El correo se arma por partes: {x: texto, k: por qué cambia, n: de dónde salió} */
+function carta(c,p){
+ var T=p.trato,g=grupo(p),s=p.servicios.filter(function(x){return x.trim()}).map(function(x){return mayus(x.trim())}),q=function(t){return quiere(t,T)},u=function(t,x){return T?x:t},f=c.tema;
+ if(!s.length)s=['Su servicio'];var v=f?g.temas.indexOf(f)%s.length:0;s=s.slice(v).concat(s.slice(0,v));
+ var yo=p.nombre.trim()||'su nombre',mia=p.empresa.trim()||'su empresa',as=s[0]+' para '+c.marca;if(as.length>70)as='Una consulta para '+c.marca;
+ var nEmp='El nombre sale del directorio. En el asunto va corto, para que se lea bien en el celular.';
+ var nTema=f?'Su página web dice «'+f.w+'». De ahí salen esta frase y la pregunta del final.':'En su página no apareció un tema claro. Lleva el texto general, sin inventar nada.';
+ var nServ=s.length>1?(f?'Para las empresas con el tema «'+f.t+'» este servicio va primero. Usted decide cuál.':'Sin un tema claro, los servicios van en su orden normal.'):'';
+ var nCiu=c.cerca?'Está en '+c.ciudad+', como usted. Por eso le ofrece una visita.':'Está en '+c.ciudad+'. Por eso le ofrece una reunión virtual y no una visita.';
+ return{de:mia,para:c.correo,asunto:[{x:as===s[0]+' para '+c.marca?s[0]+' para ':'Una consulta para '},{x:c.marca,k:'empresa',n:nEmp}],
+  saludo:c.persona?[{x:'Hola, '},{x:c.persona.split(' ')[0],k:'persona',n:'Publican el correo de una persona: '+c.correo+'. Por eso la saluda por su nombre.'},{x:':'}]:[{x:'Hola, equipo de '},{x:c.nombre,k:'empresa',n:nEmp},{x:':'}],
+  entrada:[{x:'Soy '+yo+', de '+mia+'. '+u('Le','Te')+' escribo porque '},{x:c.nombre+' '+(f?f.h+'. '+q(f.p):g.general.replace('{ciudad}',c.ciudad)+'.'),k:'tema',n:nTema}],
+  titulo:u('Le','Te')+' podemos ayudar con:',
+  lista:s.slice(0,3).map(function(x,i){return i||!nServ?[{x:x}]:[{x:x,k:'servicio',n:nServ}]}),
+  cierre:[{x:f?q(f.q):'¿Es algo que les sirva en este momento?',k:'tema',n:nTema},{x:' '},{x:c.cerca?'Como están en '+c.ciudad+', podemos ir a visitarlos.':'Aunque están en '+c.ciudad+', podemos hablar en una reunión virtual corta.',k:'ciudad',n:nCiu}],
+  firma:['Un saludo,',mayus(yo),mayus(mia)],
+  pie:[{x:u('Le','Te')+' escribimos porque este correo aparece publicado como contacto de '+c.nombre+'. '},{x:'Si '+u('prefiere no recibir más correos, responda','prefieres no recibir más correos, responde')+' BAJA.',k:'baja',n:'Si responde BAJA, el programa lo entiende solo y no le vuelve a escribir.'}]}}
+
+function respuesta(c){var p=E.p;if(c.fin==='luego')return'Gracias, por ahora no lo necesitamos. Guardamos su contacto para más adelante.';
+ return RESP[c.resp].replace('{v}',c.cerca?'Buen día. Nos sirve una visita esta semana. ¿Qué día puede venir?':'Buen día. ¿Hacemos la reunión virtual el viernes en la tarde?').replace('{n}',p.nombre.trim().split(' ')[0]).replace('{s}',minus(p.servicios[0].trim()))}
+
+function nuevo(p){E={p:p,l:p?empresas(p):[],dia:0,ok:false,hecho:false}}
+var DATOS=window.DATOS={GRUPOS:GRUPOS,CIUDADES:CIUDADES,EJEMPLO:EJEMPLO,estado:function(){return E},grupo:grupo,carta:carta,respuesta:respuesta,dia:dia,hora:hora,limite:limite,mayus:mayus,empresas:empresas,
+ vaciar:function(){nuevo(null)},
+ crear:function(p){nuevo(p);E.hecho=true},
+ delDia:function(d){return E.l.filter(function(c){return c.d===d&&c.st==='espera'})},
+ respondio:function(c){return c.st==='responde'||c.st==='luego'},
+ enviada:function(c){return c.st!=='espera'&&c.st!=='quitada'},
+ fuera:function(c){return c.st==='baja'||c.st==='rebote'||c.st==='quitada'},
+ /* Horas repartidas entre las 8 y las 5, sin salir todos juntos */
+ horas:function(n){var r=azar(n*31+E.dia),t=[],paso=525/n;for(var i=0;i<n;i++)t.push(Math.round(480+paso*i+r()*paso*.7));return t},
+ ejemplo:function(){nuevo(Object.assign({},EJEMPLO,{servicios:EJEMPLO.servicios.slice()}));E.ok=true;
+  for(var d=0;d<2;d++){E.dia=d;var l=DATOS.delDia(d),h=DATOS.horas(l.length);l.forEach(function(c,i){c.min=h[i];c.st=c.fin||'enviado';if(DATOS.respondio(c))c.rmin=c.min+35+c.i*13%70})}E.dia=2}};
+})();
+</script>
+<script>
+/* La pantalla: contar qué se vende, reunir empresas, revisar los correos y enviarlos por días */
+(function(){
+'use strict';
+var D=DATOS,R,P,LA,CASA,vez=0,sel=null,filtro='espera',cuantas=20,modo='quieto',F=null,NS='http://www.w3.org/2000/svg',calma=matchMedia('(prefers-reduced-motion:reduce)'),chico=matchMedia('(max-width:1100px)');
+var IC={ir:'<path d="M5 12h14M13 6l6 6-6 6"/>',no:'<path d="M7 7l10 10M17 7L7 17"/>',ok:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',pa:'<path d="M9 6v12M15 6v12"/>',vu:'<path d="M9 7L4.500 11.500 9 16M5 11.500h9a5 5 0 0 1 5 5V18"/>'};
+var FUERA={baja:'Pidió no recibir más',rebote:'El correo no existe',quitada:'La quitó usted'};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;for(var i=3;i<arguments.length;i++)if(arguments[i])e.append(arguments[i]);return e}
+function sv(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function ic(n){var s=sv('svg',{viewBox:'0 0 24 24','class':'ic','aria-hidden':'true'});s.innerHTML=IC[n];return s}
+function bt(c,t,f,i){var b=el('button',c);b.type='button';if(i)b.append(ic(i));if(t)b.append(el('span','',t));b.addEventListener('click',f);return b}
+function espera(ms){var v=vez;return new Promise(function(si){setTimeout(function(){if(v===vez)si()},calma.matches?Math.min(ms,40):ms)})}
+function pinta(cl,h){R.dataset.p=cl;P.className='panel '+cl;P.replaceChildren.apply(P,h.filter(Boolean));P.scrollTop=0}
+
+/* ---- la carta: lo resaltado cambia en cada empresa y dice de dónde salió */
+function trozos(e,l,antes){l.forEach(function(s){if(!s.k){e.append(s.x);return}var m=el('mark',antes&&antes[s.k]!==undefined&&antes[s.k].indexOf(s.x)<0?'cambia':'',s.x);m.dataset.k=s.k;m.tabIndex=0;m.setAttribute('role','button');
+ function ver(){LA.querySelectorAll('mark').forEach(function(x){x.classList.toggle('foco',x.dataset.k===s.k)});var n=LA.querySelector('.nota-c');n.textContent=s.n;n.classList.add('dice')}
+ m.addEventListener('click',ver);m.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ver()}});e.append(m)});return e}
+function escribir(c,p,borrador){
+ var k=D.carta(c,p),h=LA.querySelector('.papel'),antes={},sub=h.scrollTop;h.querySelectorAll('mark').forEach(function(m){antes[m.dataset.k]=(antes[m.dataset.k]||'')+m.textContent});if(borrador)antes=null;
+ var t=function(e,l){return trozos(e,l,antes)},ul=el('ul');k.lista.forEach(function(x){ul.append(t(el('li'),x))});
+ h.replaceChildren(el('dl','sobre',null,el('dt','','De'),el('dd','',k.de),el('dt','','Para'),el('dd','',k.para)),t(el('p','asunto'),k.asunto),t(el('p'),k.saludo),t(el('p'),k.entrada),el('p','tit',k.titulo),ul,t(el('p'),k.cierre),el('p','firma',null,k.firma[0],el('br'),el('b','',k.firma[1]),el('br'),k.firma[2]),t(el('p','legal'),k.pie));
+ h.scrollTop=borrador?sub:0;var n=LA.querySelector('.nota-c');n.classList.remove('dice');n.textContent=borrador?'Lo resaltado cambia solo en cada empresa.':'Lo resaltado cambia en cada empresa. Tóquelo y vea de dónde salió.'}
+function lado(v){LA.dataset.v=v;LA.querySelectorAll('.lados button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)})}
+
+/* ---- los envíos: un sobre por empresa, una fila por día */
+function campo(){
+ var E=D.estado(),s=LA.querySelector('.campo svg'),col=chico.matches?20:10,x0=40,pw=chico.matches?26:29,ph=22,y=4,d=-1,k=0;s.replaceChildren();
+ if(!E.l.length){s.setAttribute('viewBox','0 0 330 300');return}
+ E.l.forEach(function(c){if(c.d!==d){if(d>=0)y+=ph+9;d=c.d;k=0;var t=sv('text',{x:0,y:y+13,'class':'dia-s'});t.dataset.d=d;t.textContent=D.mayus(D.dia(d)).slice(0,3);s.append(t)}else if(k%col===0)y+=ph;
+  var g=sv('g',{'class':'sobre-s '+clase(c),transform:'translate('+(x0+k%col*pw)+' '+y+')'});g.dataset.i=c.i;g.append(sv('rect',{x:-3,y:-3,width:pw,height:ph,'class':'toque'}),sv('path',{d:'M1.500 0h19a1.500 1.500 0 0 1 1.500 1.500v12a1.500 1.500 0 0 1-1.500 1.500h-19A1.500 1.500 0 0 1 0 13.500v-12A1.500 1.500 0 0 1 1.500 0z','class':'cu'}),sv('path',{d:'M.8 1.200L11 9 21.200 1.200','class':'so'}));var ti=sv('title',{});ti.textContent=c.nombre;g.append(ti);s.append(g);k++});
+ s.setAttribute('viewBox','0 0 '+(x0+col*pw)+' '+(y+ph));hoyEs()}
+function clase(c){return D.fuera(c)?'fuera':D.respondio(c)?'responde':c.st}
+function mover(c){var g=LA.querySelector('.sobre-s[data-i="'+c.i+'"]');if(g){g.setAttribute('class','sobre-s '+clase(c)+(c.st==='enviado'?' sale':D.respondio(c)?' llega':''))}}
+function hoyEs(){var E=D.estado();LA.querySelectorAll('.dia-s').forEach(function(t){t.classList.toggle('hoy',+t.dataset.d===E.dia&&E.l.length>0)})}
+
+/* ---- 1. contar qué se vende: el correo se escribe solo mientras se llena */
+function perfil(){
+ vez++;if(modo==='envia')modo='pausa';var E=D.estado(),p=E.p?Object.assign({},E.p,{servicios:E.p.servicios.slice()}):{empresa:'',nombre:'',ciudad:'Bogotá',servicios:['','',''],grupo:'',otro:'',trato:0},err=el('p','error'),fichas=el('div','fichas'),otra=el('input','otra'),muestra;err.setAttribute('role','alert');
+ while(p.servicios.length<3)p.servicios.push('');
+ function ver(){var q=Object.assign({},p,{grupo:p.grupo||'conjuntos'}),l=D.empresas(q);muestra=l.filter(function(c){return c.tema&&c.cerca&&!c.persona})[0]||l[0];escribir(muestra,q,true)}
+ function campoT(id,t,v,ej,f){var l=el('label','campo-t',t),i=el('input');i.id=id;i.value=v;i.placeholder=ej;i.maxLength=45;i.autocomplete='off';i.addEventListener('input',function(){f(i.value);err.textContent='';ver()});l.append(i);return l}
+ function grupos(){fichas.replaceChildren();Object.keys(D.GRUPOS).concat('otras').forEach(function(g){var b=bt('ficha',g==='otras'?'Otras':D.GRUPOS[g].nombre,function(){p.grupo=g;err.textContent='';grupos();ver();if(g==='otras')otra.focus()});b.setAttribute('aria-pressed',p.grupo===g);fichas.append(b)});otra.hidden=p.grupo!=='otras'}
+ otra.id='otras-cuales';otra.placeholder='Por ejemplo, talleres';otra.setAttribute('aria-label','Qué empresas');otra.maxLength=30;otra.value=p.otro;otra.addEventListener('input',function(){p.otro=otra.value;err.textContent='';ver()});
+ var ciu=el('select');ciu.id='ciudad';D.CIUDADES.forEach(function(c){var o=el('option','',c);o.selected=c===p.ciudad;ciu.append(o)});ciu.addEventListener('change',function(){p.ciudad=ciu.value;ver()});
+ var seg=el('div','seg');seg.setAttribute('role','group');seg.setAttribute('aria-label','Cómo le habla al cliente');['De usted','De tú'].forEach(function(t,i){var b=bt('',t,function(){p.trato=i;seg.querySelectorAll('button').forEach(function(x,j){x.setAttribute('aria-pressed',i===j)});ver()});b.setAttribute('aria-pressed',p.trato===i);seg.append(b)});
+ var ser=el('div','servicios');['Impermeabilización de cubiertas','Otro servicio (opcional)','Otro servicio (opcional)'].forEach(function(ej,i){var x=campoT('servicio-'+(i+1),'',p.servicios[i],i?ej:'Por ejemplo, impermeabilización',function(v){p.servicios[i]=v});x.querySelector('input').setAttribute('aria-label','Servicio '+(i+1));ser.append(x)});
+ var fo=el('form');fo.noValidate=true;
+ function falla(t,id){err.textContent=t;var i=id&&fo.querySelector('#'+id);if(i)i.focus();err.scrollIntoView({block:'nearest'})}
+ fo.addEventListener('submit',function(e){e.preventDefault();var s=p.servicios.filter(function(x){return x.trim()});
+  if(!p.empresa.trim())return falla('Escriba el nombre de su empresa.','empresa');if(!p.nombre.trim())return falla('Escriba su nombre. Con él se firma el correo.','nombre');if(!s.length)return falla('Escriba al menos un servicio.','servicio-1');if(!p.grupo)return falla('Elija a quién le quiere vender.');if(p.grupo==='otras'&&!p.otro.trim())return falla('Escriba qué empresas busca.','otras-cuales');
+  p.servicios=s;D.crear(p);CASA.cambio(true);buscar()});
+ var go=el('button','btn fuerte grande');go.type='submit';go.append(el('span','','Buscar empresas'));
+ fo.append(el('div','dos',null,campoT('empresa','Su empresa',p.empresa,'Nombre de la empresa',function(v){p.empresa=v}),campoT('nombre','Su nombre',p.nombre,'Quien firma el correo',function(v){p.nombre=v})),el('h3','','Qué ofrece'),ser,el('h3','','A quién le quiere vender'),fichas,otra,el('div','dos bajo',null,(function(){var l=el('label','campo-t','Su ciudad');l.append(ciu);return l})(),el('div','campo-t','Cómo le habla al cliente',seg)),err,el('div','fija',null,go));
+ pinta('perfil',[E.l.length?bt('atras','‹ Volver a los correos',campana):null,el('h2','','¿Qué vende su empresa?'),fo]);grupos();ver();lado('carta')}
+
+/* ---- 2. reunir empresas */
+function buscar(){
+ vez++;modo='quieto';F=null;var E=D.estado(),n=E.l.length,hay=Math.round(n*2.7),una=Math.round(n*1.9),num=el('strong','','0'),que=el('span','','empresas encontradas'),ol=el('ol','etapas');
+ var et=[['Busca en directorios públicos',0,hay,'empresas encontradas'],['Junta las repetidas',hay,una,'empresas distintas'],['Visita sus páginas web',una,una,'páginas y fichas leídas'],['Comprueba los correos',una,n,'empresas con correo']].map(function(x){var li=el('li','',null,el('i'),el('b','',x[0]),el('span'));ol.append(li);return{li:li,d:x[1],a:x[2],t:x[3]}});
+ pinta('busca',[el('h2','',D.grupo(E.p).nombre),el('p','ayuda','Reuniendo empresas de todo el país, primero las de '+E.p.ciudad+'.'),el('p','cuenta',null,num,que),ol]);lado('campo');campo();var gs=LA.querySelectorAll('.sobre-s');gs.forEach(function(g){g.style.opacity=0});
+ (async function(){for(var j=0;j<et.length;j++){var x=et[j];x.li.className='va';que.textContent=x.t;for(var i=1;i<=24;i++){await espera(62);num.textContent=Math.round(x.d+(x.a-x.d)*i/24);if(j===3)gs.forEach(function(g,k){if(k<n*i/24)g.style.opacity=''})}x.li.className='ya';x.li.lastChild.textContent=x.a}
+  await espera(500);sel=null;filtro='espera';campana()})()}
+
+/* ---- 3. revisar, aprobar y enviar */
+function elegir(c,abrir){sel=c;escribir(c,D.estado().p);if(!chico.matches||abrir)lado('carta');P.querySelectorAll('.fila').forEach(function(f){f.classList.toggle('on',+f.dataset.i===c.i)})}
+function campana(){
+ vez++;var E=D.estado();if(modo==='envia')modo='pausa';cuantas=20;
+ pinta('campana',[el('div','arriba',null,el('div','',null,el('h2','',D.grupo(E.p).nombre),el('p','ayuda',E.p.empresa.trim()+', desde '+E.p.ciudad)),bt('btn cambiar','Cambiar',perfil)),el('div','numeros'),el('div','banda'),el('ul','lista-e')]);
+ campo();numeros();banda();lista();if(!sel||E.l[sel.i]!==sel)sel=E.l.filter(function(c){return c.st==='espera'&&c.tema})[0]||E.l[0];elegir(sel);if(chico.matches)lado('campo')}
+var FIL={espera:['por enviar',function(c){return c.st==='espera'}],enviado:['enviados',D.enviada],responde:['respuestas',D.respondio],fuera:['no escribir más',D.fuera]};
+function numeros(){var c=P.querySelector('.numeros');if(!c)return;if(!c.firstChild)Object.keys(FIL).forEach(function(k){var b=el('button','',null,el('b'),el('span','',FIL[k][0]));b.type='button';b.dataset.k=k;b.addEventListener('click',function(){filtro=k;cuantas=20;numeros();lista()});c.append(b)});
+ c.querySelectorAll('button').forEach(function(b){b.firstChild.textContent=D.estado().l.filter(FIL[b.dataset.k][1]).length;b.setAttribute('aria-pressed',b.dataset.k===filtro)})}
+function fila(c){
+ var resp=D.respondio(c),li=el('li','fila '+clase(c)),b=bt('abre','',function(){elegir(c,true);if(resp)CASA.respuesta(c,true)}),q=el('span','q',null,el('b','',c.nombre),el('small','',resp?D.respuesta(c):D.fuera(c)?FUERA[c.st]:c.ciudad+(c.tema?' · '+c.tema.t:' · Texto general')));
+ b.append(q);if(D.enviada(c))b.append(el('span','h',D.mayus(D.dia(c.d)).slice(0,3)+', '+D.hora(resp?c.rmin:c.min)));li.dataset.i=c.i;li.append(b);if(sel===c)li.classList.add('on');
+ if(c.st==='espera'||c.st==='quitada'){var no=c.st==='espera',x=bt('quita','',function(){c.st=no?'quitada':'espera';D.estado().hecho=true;mover(c);numeros();banda();lista()},no?'no':'vu');x.setAttribute('aria-label',(no?'Quitar ':'Volver a incluir ')+c.nombre);x.title=no?'No escribirle':'Volver a incluir';if(!(c.st==='quitada'&&c.d<D.estado().dia))li.append(x)}
+ return li}
+function lista(){var u=P.querySelector('.lista-e');if(!u)return;var l=D.estado().l.filter(FIL[filtro][1]);if(filtro!=='espera')l=l.slice().sort(function(a,b){return b.d-a.d||(b.rmin||b.min)-(a.rmin||a.min)||b.i-a.i});u.replaceChildren.apply(u,l.slice(0,cuantas).map(fila));
+ if(!l.length)u.append(el('li','nadie',{espera:'Ya no queda nadie por escribir.',enviado:'Todavía no ha salido ningún correo.',responde:'Cuando una empresa responda, aparece aquí y en su celular.',fuera:'Aquí quedan las que piden no recibir más, los correos que no existen y las que usted quite.'}[filtro]));
+ if(l.length>cuantas)u.append(el('li','mas',null,bt('btn','Ver más',function(){cuantas+=30;lista()})))}
+function sigue(){var E=D.estado(),d=E.dia;while(d<=E.l[E.l.length-1].d&&!D.delDia(d).length)d++;return d<=E.l[E.l.length-1].d?d:-1}
+function banda(){
+ var c=P.querySelector('.banda');if(!c)return;var E=D.estado(),d=sigue(),t=el('p'),b;function di(f,x){t.append(el('b','',f+' '),x)}
+ if(modo==='envia'){di(D.mayus(D.dia(E.dia))+', '+D.hora(F.min),'Van '+F.van+' de '+F.de+'.');b=bt('btn','Pausar',function(){modo='pausa';vez++;banda();lista()})}
+ else if(modo==='pausa'){di('En pausa.','Van '+F.van+' de '+F.de+'. No sale nada más.');b=bt('btn fuerte','Seguir',function(){enviar(true)})}
+ else if(!E.ok){di('Nada sale sin su permiso.','Compare algunos correos antes de aprobarlos.');b=bt('btn fuerte','Aprobar',function(){E.ok=true;banda();CASA.cambio();if(chico.matches)lado('campo')})}
+ else if(d<0){di('Ya les escribió a todas.','Ninguna recibe un segundo correo.');b=bt('btn','Buscar otras',function(){perfil()})}
+ else{E.dia=d;hoyEs();var n=D.delDia(d).length,dia=D.dia(d);if(F&&F.fin){di('Terminó el '+D.dia(F.d)+'.','Salieron '+F.van+' y '+(F.resp===1?'respondió 1':'respondieron '+F.resp)+'.')}else di(D.mayus(dia)+', 8:00 a. m.','Hoy salen '+n+', hasta las 5 de la tarde.');
+  if(D.limite(d)>D.limite(d-1)&&d>0)t.append(' Ya puede enviar hasta '+D.limite(d)+' al día.');b=bt('btn fuerte',F&&F.fin?'Enviar los del '+dia:'Enviar los de hoy',function(){enviar()})}
+ c.replaceChildren(t,b)}
+function enviar(sigueIgual){
+ vez++;var E=D.estado(),l=D.delDia(E.dia),paso;if(!sigueIgual||!F||F.fin)F={d:E.dia,van:0,de:l.length,resp:0,min:480,horas:D.horas(l.length),cola:[]};F.de=F.van+l.length;modo='envia';E.hecho=true;paso=Math.max(150,Math.min(480,9500/F.de));filtro='enviado';cuantas=20;lado('campo');hoyEs();numeros();lista();banda();P.scrollTop=0;
+ function llega(c){c.st=c.fin;if(D.respondio(c))c.rmin=Math.max(F.min,c.min+40);mover(c);if(D.respondio(c)){F.resp++;CASA.respuesta(c)}numeros();lista()}
+ (async function(){while(l.length){await espera(paso);var c=l.shift();if(c.st!=='espera'){F.de--;continue}F.min=c.min=F.horas[F.van];F.van++;c.st='enviado';mover(c);if(c.fin)F.cola.push({c:c,en:F.van+(c.fin==='rebote'?1:3)});F.cola=F.cola.filter(function(z){if(z.en>F.van)return true;llega(z.c)});numeros();lista();banda()}
+  while(F.cola.length){await espera(500);llega(F.cola.shift().c)}
+  await espera(600);modo='quieto';F.fin=true;F.min=1020;if(F.resp){filtro='responde'}numeros();lista();banda();CASA.cambio()})()}
+
+window.PROGRAMA={iniciar:function(r,casa){R=r;CASA=casa;P=r.querySelector('.panel');LA=r.querySelector('.lado');
+  LA.querySelectorAll('.lados button').forEach(function(b){b.addEventListener('click',function(){lado(b.dataset.v)})});LA.querySelector('.cierra').addEventListener('click',function(){lado('campo')});
+  LA.querySelector('.campo svg').addEventListener('click',function(e){var g=e.target.closest('.sobre-s');if(!g)return;var c=D.estado().l[g.dataset.i];elegir(c,true);if(D.respondio(c))CASA.respuesta(c,true)});
+  chico.addEventListener('change',function(){if(R.dataset.p==='campana'||R.dataset.p==='busca'){campo();lado(chico.matches?'campo':'carta')}})},
+ empezar:function(){vez++;modo='quieto';F=null;sel=null;filtro='espera';if(D.estado().p)campana();else perfil()},
+ abrir:function(c){elegir(c,true)}};
+})();
+</script>
+<script>
+/* El celular: avisa cuando una empresa responde y muestra sus datos para contestarle */
+(function(){
+'use strict';
+var D=DATOS,R,CASA,A=[],abierta=null,IDEAS=['Claro que sí. Se la envío hoy mismo.','Perfecto. ¿A las 10 le queda bien?','Depende del trabajo. ¿Lo hablamos hoy?','Con gusto. ¿A las 3 le queda bien?','Gracias. Me puede llamar al 300 000 0000.','Con gusto le cuento. ¿Lo hablamos hoy?'];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;for(var i=3;i<arguments.length;i++)if(arguments[i])e.append(arguments[i]);return e}
+function bt(c,f){var b=el('button',c);b.type='button';b.addEventListener('click',f);return b}
+function bloqueo(){
+ abierta=null;var h=new Date(),d=el('div','bloqueo',null,el('b','hora',A.length?D.hora(A[0].rmin).replace(/ .*/,''):(h.getHours()%12||12)+':'+('0'+h.getMinutes()).slice(-2)),el('span','dia',A.length?D.dia(A[0].d):'')),l=el('div','avisos');
+ A.slice(0,3).forEach(function(c,i){var b=bt('avisa'+(i?' vieja':''),function(){correo(c);CASA.abierto(c)});b.append(el('small','','Correo'),el('b','','Respondió '+c.nombre),el('span','',D.respuesta(c)));l.append(b)});
+ d.append(l,el('span','toque',A.length?'Toque un aviso para abrirlo':'Cuando una empresa responda, el aviso llega aquí.'));R.replaceChildren(d)}
+function correo(c){
+ abierta=c;var p=D.estado().p,x=bt('',bloqueo),k=D.carta(c,p),dl=el('dl'),fo=el('form'),i=el('input'),e=el('button','',''),fin=el('div','envio'),idea;x.textContent='‹';x.setAttribute('aria-label','Volver');
+ [['Ciudad',c.ciudad],['Teléfono',c.tel],['Correo',c.correo],['Usted le ofreció',k.lista[0][0].x]].forEach(function(z){dl.append(el('dt','',z[0]),el('dd','',z[1]))});
+ i.placeholder='Escriba su respuesta';i.setAttribute('aria-label','Su respuesta');i.id='responder';i.maxLength=200;e.setAttribute('aria-label','Enviar');e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.500 21.500 12 3 3.500v6.600L15 12 3 13.900z"/></svg>';fo.append(i,e);
+ function dar(t){if(!t.trim())return;fin.replaceChildren(el('p','mio',t.trim()),el('p','demo','Demostración: este mensaje no se envía.'));fin.scrollIntoView({block:'end'});i.value=''}
+ idea=bt('idea',function(){dar(idea.textContent)});idea.textContent=c.st==='luego'?'Gracias por responder. Feliz día.':IDEAS[c.resp];fin.append(idea);fo.addEventListener('submit',function(v){v.preventDefault();dar(i.value)});
+ R.replaceChildren(el('div','mail',null,el('div','tope',null,x,el('div','',null,el('b','',c.nombre),el('small','','Respondió el '+D.dia(c.d)+', '+D.hora(c.rmin)))),el('div','cuerpo-m',null,el('p','dice',D.respuesta(c)),el('p','quien-m',c.quien),dl,fin),fo))}
+window.CELULAR={iniciar:function(r,casa){R=r;CASA=casa},
+ poner:function(){A=D.estado().l.filter(D.respondio).sort(function(a,b){return b.d-a.d||b.rmin-a.rmin});bloqueo()},
+ llega:function(c){A=[c].concat(A.filter(function(z){return z!==c}));if(!abierta)bloqueo()},
+ abrir:correo};
+})();
+</script>
+<script>
+(function(){
+ var q=function(s){return document.querySelector(s)},qq=function(s){return document.querySelectorAll(s)},chico=matchMedia('(max-width:1100px)'),ver='programa',cero=false,D=DATOS;
+ function talla(){var A=q('.aparato'),T=q('.telefono');if(chico.matches){A.style.cssText=T.style.cssText='';return}var alto=Math.max(380,q('.celular').clientHeight-62),e=Math.min(1,(alto-16)/800);A.style.width=390*e+16+'px';A.style.height=800*e+16+'px';T.style.cssText='transform:scale('+e+')'}
+ function mostrar(v){ver=v;document.body.dataset.ver=v;qq('.pest button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.ver===v);if(b.dataset.ver===v)b.classList.remove('hay')});pasos()}
+ function pasos(){var E=D.estado(),ya=[!!E.p,E.ok,E.l.some(D.respondio)],s=ya.indexOf(false);q('.usos').hidden=cero;q('.pasos').hidden=!cero;qq('.pasos li').forEach(function(li,i){li.className=ya[i]?'ya':i===s?'sigue':'';li.firstChild.textContent=ya[i]?'✓':i+1})}
+ var CASA={cambio:function(nueva){if(nueva)CELULAR.poner();pasos()},abierto:function(c){if(!chico.matches)PROGRAMA.abrir(c)},
+  respuesta:function(c,abrir){if(abrir){CELULAR.abrir(c);if(chico.matches)mostrar('celular')}else{CELULAR.llega(c);if(chico.matches&&ver!=='celular')q('.solo-cel').classList.add('hay')}pasos()}};
+ function empezar(c){cero=c;if(c)D.vaciar();else D.ejemplo();CELULAR.poner();PROGRAMA.empezar();mostrar('programa');q('.solo-cel').classList.toggle('hay',!c)}
+ /* Si ya se hizo algo, se pide tocar dos veces para no borrarlo por accidente */
+ function pedir(b,c){var t=b.textContent,n;b.addEventListener('click',function(){if(D.estado().hecho&&!b.classList.contains('pide')){b.classList.add('pide');b.textContent='¿Borrar lo creado?';n=setTimeout(function(){b.classList.remove('pide');b.textContent=t},4000);return}clearTimeout(n);b.classList.remove('pide');b.textContent=t;empezar(c)})}
+ PROGRAMA.iniciar(q('.app'),CASA);CELULAR.iniciar(q('.telefono'),CASA);
+ qq('.pest button').forEach(function(b){b.addEventListener('click',function(){mostrar(b.dataset.ver)})});qq('.ejemplo').forEach(function(b){pedir(b,false)});qq('.cero').forEach(function(b){pedir(b,true)});
+ addEventListener('resize',talla);chico.addEventListener('change',function(){if(!chico.matches&&ver==='celular')mostrar('programa');talla()});
+ empezar(false);talla();if(document.fonts)document.fonts.ready.then(talla);
+})();
+</script>
+</body>
+</html>
