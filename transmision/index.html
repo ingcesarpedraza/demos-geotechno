@@ -37,6 +37,18 @@ h1{font-size:clamp(26px,2.4vw,36px);line-height:1.1;margin:0;letter-spacing:-.02
 .pie{display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px;margin:0;font-size:14.5px;line-height:1.45;color:#46566a}
 .pie ul{display:flex;flex-wrap:wrap;gap:6px 30px;list-style:none;margin:0;padding:0;flex:1}
 .pie b{color:#10283f}.pie .nota{flex-basis:100%;font-size:13.5px;margin:0;color:#5b6b7d}
+.btn.fuerte{background:#113c66;border-color:#113c66;color:#fff}.btn.fuerte:hover{background:#1b5c9e}
+.btn.pide,.tira button.pide{background:#e5b225;border-color:#e5b225;color:#10283f}
+.botones{display:flex;flex-wrap:wrap;gap:10px}
+.falta{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center;background:#0b0f15;color:#c3ccd6;font-size:16px;line-height:1.5}
+.falta[hidden]{display:none}.falta b{color:#fff;font-size:21px;line-height:1.25}.falta span{max-width:34ch}.falta .btn{margin-top:8px}
+.aparato .falta{font-size:14.5px}.aparato .falta b{font-size:18px}
+.quien{display:flex;align-items:center;gap:8px;font-size:14px;color:#46566a}.quien[hidden]{display:none}
+.quien select{font:700 14px Roboto,sans-serif;color:#113c66;background:#fff;border:1px solid #b9c8d6;border-radius:9px;min-height:40px;padding:0 8px;max-width:210px}
+.pasos b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#dfe7ef;color:#113c66;font-size:13px;margin-right:8px}
+.pasos li{display:flex;align-items:center}.pasos li.ya{color:#1c6b48}.pasos li.ya b{background:#1c6b48;color:#fff}
+.pasos li.sigue{color:#10283f;font-weight:700}.pasos li.sigue b{background:#e5b225;color:#10283f}
+[hidden]{display:none!important}
 .tira{display:none}
 @media(max-width:900px){
  html,body{height:100dvh;overflow:hidden}
@@ -44,6 +56,7 @@ h1{font-size:clamp(26px,2.4vw,36px);line-height:1.1;margin:0;letter-spacing:-.02
  .cabeza>div:nth-child(2),.pie{display:none}
  .cabeza{flex:none;display:block}
  .tira{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:env(safe-area-inset-top) 14px 0;background:#113c66}
+ .tira span{display:flex;gap:16px}.tira button{border-radius:8px!important;padding:0 8px!important}
  .tira a,.tira button{color:#fff;background:none;border:0;font:700 14px Roboto,sans-serif;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
  .pest{margin:0;border-radius:0;padding:4px 6px}.pest button{flex:1;padding:0 6px;font-size:14px}
  .solo-cel{display:block}.no-cel{display:none}
@@ -59,7 +72,7 @@ h1{font-size:clamp(26px,2.4vw,36px);line-height:1.1;margin:0;letter-spacing:-.02
 <body data-ver="publico">
 <main class="hoja">
  <header class="cabeza">
-  <div class="tira"><a href="https://www.geotechnoingenieria.com.co/plataforma/">‹ Volver</a><button type="button" class="otra">Empezar de nuevo</button></div>
+  <div class="tira"><a href="https://www.geotechnoingenieria.com.co/plataforma/">‹ Volver</a><span><button type="button" class="ejemplo">Ver ejemplo</button><button type="button" class="cero">Desde cero</button></span></div>
   <div><a class="volver" href="https://www.geotechnoingenieria.com.co/plataforma/">‹ Volver a los productos</a>
   <h1>Transmisión de drones en vivo</h1>
   <p class="intro">Todos los drones de una operación en una sola pantalla. Úsela aquí mismo.</p></div>
@@ -69,13 +82,15 @@ h1{font-size:clamp(26px,2.4vw,36px);line-height:1.1;margin:0;letter-spacing:-.02
    <button type="button" role="tab" data-ver="panel" aria-selected="false"><span class="no-cel">Panel de administración</span><span class="solo-cel">Panel</span></button>
   </div>
  </header>
- <section class="pantalla"><div class="monitor"><iframe title="Transmisión en vivo" allow="fullscreen; screen-wake-lock; autoplay"></iframe></div></section>
- <section class="celular"><div class="aparato"><iframe title="Celular del observador en campo"></iframe></div>
+ <section class="pantalla"><div class="monitor"><iframe title="Transmisión en vivo" allow="fullscreen; screen-wake-lock; autoplay"></iframe><div class="falta" hidden><b>Todavía no hay un proyecto</b><span>Créelo en el panel. Aquí aparecerá lo que verá el público.</span><button type="button" class="btn">Ir al panel</button></div></div></section>
+ <section class="celular"><div class="aparato"><iframe title="Celular del observador en campo"></iframe><div class="falta" hidden><b>Todavía no hay pilotos</b><span>Agregue el primero en el panel. Aquí aparecerá su celular.</span></div></div>
+  <label class="quien" hidden>Celular de <select></select></label>
   <p><b>El celular en campo.</b> Avisa al público por qué se detuvo la imagen.</p>
   <button type="button" class="btn volar"></button></section>
  <footer class="pie">
-  <ul><li><b>Amplíe un dron:</b> doble clic en su imagen.</li><li><b>Haga una pausa:</b> toque «Cambio de batería» en el celular.</li><li><b>Corte la señal:</b> aterrice el dron y vuelva a despegar.</li></ul>
-  <button type="button" class="btn otra">Empezar de nuevo</button>
+  <ul class="usos"><li><b>Amplíe un dron:</b> doble clic en su imagen.</li><li><b>Haga una pausa:</b> toque «Cambio de batería» en el celular.</li><li><b>Corte la señal:</b> aterrice el dron y vuelva a despegar.</li></ul>
+  <ul class="pasos" hidden><li><b>1</b>Agregue un piloto</li><li><b>2</b>Cree la operación y asígnele el piloto</li><li><b>3</b>Toque «Despegar el dron»</li></ul>
+  <div class="botones"><button type="button" class="btn ejemplo">Ver el ejemplo</button><button type="button" class="btn fuerte cero">Crear desde cero</button></div>
   <p class="nota">Las imágenes, los pilotos y la operación son de muestra. Nada de lo que escriba se guarda.</p>
  </footer>
 </main>
@@ -89,22 +104,45 @@ h1{font-size:clamp(26px,2.4vw,36px);line-height:1.1;margin:0;letter-spacing:-.02
  /* Cada pantalla se dibuja a un tamaño cómodo de leer y luego se ajusta al espacio */
  function talla(){
   if(chico.matches){[fm,fa].forEach(function(f){f.style.cssText='width:100%;height:100%'});M.style.cssText=A.style.cssText='';return}
-  var c=q('.celular'),alto=Math.max(380,c.clientHeight-118),ea=Math.min(1,(alto-16)/800);A.style.width=390*ea+16+'px';A.style.height=800*ea+16+'px';fa.style.cssText='height:800px;transform:scale('+ea+')';
+  var c=q('.celular'),alto=Math.max(380,c.clientHeight-(q('.quien').hidden?118:170)),ea=Math.min(1,(alto-16)/800);A.style.width=390*ea+16+'px';A.style.height=800*ea+16+'px';fa.style.cssText='height:800px;transform:scale('+ea+')';
   var p=q('.pantalla'),w=p.clientWidth-18,h=p.clientHeight-22,W=Math.min(w,h*16/9),H=ver==='panel'?h:Math.min(h,W*9/16);if(ver==='panel')W=w;
   var an=ver==='panel'?Math.max(W,1120):1280,e=W/an;M.style.width=W+18+'px';M.style.height=H+18+'px';fm.style.cssText='width:'+an+'px;height:'+H/e+'px;transform:scale('+e+')'}
  function mostrar(v){
   try{if(ver==='panel'&&fm.contentWindow.location.hash)hash=fm.contentWindow.location.hash}catch(e){}
   var antes=ver;ver=v;document.body.dataset.ver=v;document.querySelectorAll('.pest button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.ver===v)});
-  if(v==='observador')ir(fm,'about:blank');else if(v!==antes||!fm.dataset.u)ir(fm,v==='panel'?'app/panel.html'+hash:'app/publico.html?o='+op);fm.dataset.u=1;talla();boton()}
- function boton(){var d;try{d=SERVIDOR.dron(obs)}catch(e){q('.volar').hidden=true;return}q('.volar').hidden=false;q('.volar').textContent=d.vuela?'Aterrizar el dron':'Despegar el dron'}
- CASA.publico=function(o){op=o;if(ver==='publico')ver='';mostrar('publico');var c=SERVIDOR.observadorDe(o);if(c&&c!==obs){obs=c;ir(fa,'app/control.html?c='+c);boton()}};
- CASA.observador=function(c){obs=c;ir(fa,'app/control.html?c='+c);if(chico.matches)mostrar('observador');boton()};
+  if(v==='observador')ir(fm,'about:blank');else if(v!==antes||!fm.dataset.u||antes==='')ir(fm,v==='panel'?'app/panel.html'+hash:op?'app/publico.html?o='+op:'about:blank');fm.dataset.u=1;boton();talla()}
+ /* Mantiene la página al día con lo que se crea o se borra en la plataforma */
+ var visto=null;
+ function boton(){
+  var r=SERVIDOR.resumen(),hay=r.pilotos.some(function(p){return p.control===obs});
+  if(r.ultima&&r.ultima!==visto){visto=r.ultima;op=r.ultima;var c=SERVIDOR.observadorDe(op);if(c)obs=c,hay=true;if(ver==='publico')ir(fm,'app/publico.html?o='+op)}
+  if(!hay)obs=r.pilotos.length?r.pilotos[0].control:null;
+  if(r.operaciones.indexOf(op)<0&&(r.vacia||r.operaciones.length))op=r.operaciones[0]||null;
+  if(fa.dataset.c!==String(obs)){fa.dataset.c=obs;ir(fa,obs?'app/control.html?c='+obs:'about:blank')}
+  q('.aparato .falta').hidden=!!obs;q('.monitor .falta').hidden=!!op||ver!=='publico';
+  var s=q('.quien select'),l=r.pilotos.map(function(p){return p.control+p.nombre}).join();q('.quien').hidden=r.pilotos.length<2;
+  if(s.dataset.l!==l){s.dataset.l=l;s.textContent='';r.pilotos.forEach(function(p){s.add(new Option(p.nombre,p.control))})}if(obs)s.value=obs;
+  var v=q('.volar'),d=r.pilotos.filter(function(p){return p.control===obs})[0];v.hidden=!d;if(d)v.textContent=d.vuela?'Aterrizar el dron':'Despegar el dron';
+  q('.usos').hidden=r.vacia;q('.pasos').hidden=!r.vacia;
+  var ya=[r.pilotos.length>0,r.pilotos.some(function(p){return p.conPantalla}),r.pilotos.some(function(p){return p.conPantalla&&p.vuela})],sigue=ya.indexOf(false);
+  document.querySelectorAll('.pasos li').forEach(function(li,i){li.className=ya[i]?'ya':i===sigue?'sigue':'';li.firstChild.textContent=ya[i]?'✓':i+1});
+  v.classList.toggle('fuerte',r.vacia&&sigue===2)}
+ function empezar(cero){
+  hash='';visto=null;ver='';if(cero){op=obs=null;SERVIDOR.vaciar();mostrar('panel')}else{op='el-mirador';obs='observador000001';fa.dataset.c='';SERVIDOR.reiniciar();mostrar('publico')}}
+ /* Si ya se creó algo, se pide tocar dos veces para no borrarlo por accidente */
+ function pedir(b,cero){var t=b.textContent,n;b.addEventListener('click',function(){
+  if(SERVIDOR.resumen().hecho&&!b.classList.contains('pide')){b.classList.add('pide');b.textContent='¿Borrar lo creado?';n=setTimeout(function(){b.classList.remove('pide');b.textContent=t},4000);return}
+  clearTimeout(n);b.classList.remove('pide');b.textContent=t;empezar(cero)})}
+ CASA.publico=function(o){op=o;if(ver==='publico')ver='';var c=SERVIDOR.observadorDe(o);if(c)obs=c;mostrar('publico')};
+ CASA.observador=function(c){obs=c;if(chico.matches)mostrar('observador');boton()};
  document.querySelectorAll('.pest button').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.ver!==ver)mostrar(b.dataset.ver)})});
- document.querySelectorAll('.otra').forEach(function(b){b.addEventListener('click',function(){SERVIDOR.reiniciar();op='el-mirador';hash='';ver='';mostrar('publico');obs='observador000001';ir(fa,'app/control.html?c='+obs);boton()})});
+ document.querySelectorAll('.ejemplo').forEach(function(b){pedir(b,false)});document.querySelectorAll('.cero').forEach(function(b){pedir(b,true)});
+ q('.monitor .falta .btn').addEventListener('click',function(){mostrar('panel')});
+ q('.quien select').addEventListener('change',function(){obs=this.value;boton()});
  q('.volar').addEventListener('click',function(){SERVIDOR.volar(obs,!SERVIDOR.dron(obs).vuela)});
  SERVIDOR.alCambiar(boton);
  addEventListener('resize',talla);chico.addEventListener('change',function(){if(!chico.matches&&ver==='observador')mostrar('publico');talla()});
- mostrar('publico');ir(fa,'app/control.html?c='+obs);
+ mostrar('publico');
  if(document.fonts)document.fonts.ready.then(talla);
 })();
 </script>

@@ -596,4 +596,4 @@ select.entrada { padding-right: 30px; cursor: pointer; }
 .nombre-piloto svg.ic { width: 1em; height: 1em; flex: none; color: var(--suave); }
 .nombre-piloto span { overflow: hidden; text-overflow: ellipsis; }
 html{scrollbar-width:thin;scrollbar-color:#39424c #0e1116}
-@media(max-width:860px){.tarjeta__cabeza{flex-wrap:wrap}.tarjeta__cabeza .acciones{flex-wrap:wrap;min-width:0}}
+.vacio .boton svg{width:16px;height:16px;margin:0;color:inherit;opacity:1}@media(max-width:860px){.tarjeta__cabeza{flex-wrap:wrap}.tarjeta__cabeza .acciones{flex-wrap:wrap;min-width:0}}

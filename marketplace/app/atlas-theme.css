@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light;
+  --bg: #f8f5f1;
+  --surface: #fffdfb;
+  --surface-soft: #f3ece5;
+  --ink: #291e19;
+  --muted: #665750;
+  --line: #e9ddd5;
+  --field-line: #d8c9bd;
+  --brand: #ef876e;
+  --brand-ink: #241510;
+  --brand-strong: #983c29;
+  --brand-soft: #fbe8e0;
+  --ok: #237357;
+  --ok-soft: #e8f1eb;
+  --warn: #8a5b22;
+  --warn-soft: #fcf0dc;
+  --off: #70645d;
+  --danger: #a63630;
+  --danger-soft: #fbeae6;
+  --map-land: #f3ede3;
+  --map-water: #ddd7ce;
+  --map-waterway: #b7a99c;
+  --map-water-label: #65564d;
+  --map-boundary: #a99b90;
+  --map-pin: #a84631;
+  --radius: 14px;
+  --shadow: 0 8px 28px rgba(41, 30, 25, .12);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--ink);
+}

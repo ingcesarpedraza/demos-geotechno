@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Marketplace de pilotos · Demostración</title>
+<link rel="icon" href="app/atlas-coral-192.png">
+<style>
+@font-face{font-family:Roboto;src:url(../checklist/app/assets/assets/fonts/roboto-regular.ttf);font-weight:400}
+@font-face{font-family:Roboto;src:url(../checklist/app/assets/assets/fonts/roboto-bold.ttf);font-weight:700}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:Roboto,system-ui,sans-serif;color:#10283f;background:#f3f6f9;
+ background-image:linear-gradient(135deg,rgba(27,92,158,.07) 25%,transparent 25.2%),linear-gradient(225deg,rgba(27,92,158,.05) 30%,transparent 30.2%),linear-gradient(315deg,rgba(229,178,37,.07) 18%,transparent 18.2%)}
+.hoja{height:100%;min-height:620px;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr) auto;gap:16px 40px;padding:16px 36px 18px;max-width:1760px;margin:auto}
+.cabeza{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 28px}
+.volver{display:inline-flex;align-items:center;min-height:36px;color:#1b5c9e;text-decoration:none;font-weight:700;font-size:15px}
+.volver:hover{text-decoration:underline}
+h1{font-size:clamp(26px,2.4vw,36px);line-height:1.1;margin:0;letter-spacing:-.02em}
+.intro{font-size:16px;line-height:1.5;color:#46566a;margin:6px 0 0;max-width:62ch}
+.pest{display:none;gap:4px;padding:4px;background:#dfe7ef;border-radius:12px}
+.pest button{font:700 15px Roboto,sans-serif;color:#37506a;background:none;border:0;border-radius:9px;min-height:44px;padding:0 18px;cursor:pointer;transition:background .2s,color .2s}
+.pest button:hover{color:#10283f}.pest button[aria-selected=true]{background:#fff;color:#113c66;box-shadow:0 1px 3px rgba(16,40,63,.18)}
+.solo-cel{display:none}
+.btn{font:700 15px Roboto,sans-serif;color:#113c66;background:#fff;border:1.5px solid #1b5c9e;border-radius:10px;min-height:46px;padding:0 18px;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:#e9eff5}.btn:active{transform:scale(.98)}
+.btn:focus-visible,.volver:focus-visible,.pest button:focus-visible{outline:3px solid #e5b225;outline-offset:3px}
+.pantalla,.celular{min-width:0;min-height:0}
+.pantalla{display:grid;place-items:start center}
+.monitor{position:relative;overflow:hidden;background:#070b11;border-radius:16px;border:9px solid #14181d;box-shadow:0 0 0 1px #3b4248,0 26px 46px -24px rgba(16,40,63,.6)}
+.monitor iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#f8f5f1}
+.celular{grid-area:1/2/-1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.aparato{position:relative;overflow:hidden;border-radius:34px;border:8px solid #14181d;background:#f8f5f1;box-shadow:0 0 0 1px #4a5057,0 26px 46px -24px rgba(16,40,63,.6)}
+.aparato iframe{position:absolute;left:0;top:0;width:390px;border:0;transform-origin:0 0;background:#f8f5f1}
+.celular p{margin:0;font-size:14px;line-height:1.4;color:#46566a;text-align:center;max-width:300px}.celular p b{color:#10283f}
+.pie{display:flex;flex-wrap:wrap;align-items:center;gap:10px 30px;margin:0;font-size:14.5px;line-height:1.45;color:#46566a}
+.pie ul{display:flex;flex-wrap:wrap;gap:6px 30px;list-style:none;margin:0;padding:0;flex:1}
+.pie b{color:#10283f}.pie .nota{flex-basis:100%;font-size:13.5px;margin:0;color:#5b6b7d}
+.btn.fuerte{background:#113c66;border-color:#113c66;color:#fff}.btn.fuerte:hover{background:#1b5c9e}
+.btn.pide,.tira button.pide{background:#e5b225;border-color:#e5b225;color:#10283f}
+.botones{display:flex;flex-wrap:wrap;gap:10px}
+.falta{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center;background:#0b0f15;color:#c3ccd6;font-size:16px;line-height:1.5}
+.falta[hidden]{display:none}.falta b{color:#fff;font-size:21px;line-height:1.25}.falta span{max-width:34ch}.falta .btn{margin-top:8px}
+.aparato .falta{font-size:14.5px}.aparato .falta b{font-size:18px}
+.quien{display:flex;align-items:center;gap:8px;font-size:14px;color:#46566a}.quien[hidden]{display:none}
+.quien select{font:700 14px Roboto,sans-serif;color:#113c66;background:#fff;border:1px solid #b9c8d6;border-radius:9px;min-height:40px;padding:0 8px;max-width:210px}
+.pasos b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#dfe7ef;color:#113c66;font-size:13px;margin-right:8px}
+.pasos li{display:flex;align-items:center}.pasos li.ya{color:#1c6b48}.pasos li.ya b{background:#1c6b48;color:#fff}
+.pasos li.sigue{color:#10283f;font-weight:700}.pasos li.sigue b{background:#e5b225;color:#10283f}
+[hidden]{display:none!important}
+.tira{display:none}
+@media(max-width:900px){
+ html,body{height:100dvh;overflow:hidden}
+ .hoja{display:flex;flex-direction:column;gap:0;padding:0;height:100dvh;min-height:0}
+ .cabeza>div:nth-child(2),.pie{display:none}
+ .cabeza{flex:none;display:block}
+ .tira{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:env(safe-area-inset-top) 14px 0;background:#113c66}
+ .tira span{display:flex;gap:16px}.tira button{border-radius:8px!important;padding:0 8px!important}
+ .tira a,.tira button{color:#fff;background:none;border:0;font:700 14px Roboto,sans-serif;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:0 4px}
+ .pest{display:flex;margin:0;border-radius:0;padding:4px 6px}.pest button{flex:1;padding:0 6px;font-size:14px}
+ .solo-cel{display:block}.no-cel{display:none}
+ .pantalla,.celular{flex:1}
+ .monitor,.aparato{border:0;border-radius:0;box-shadow:none;width:100%!important;height:100%!important}
+ .aparato{flex:1;min-height:0}.celular{gap:0}.celular p{display:none}
+ .celular .btn{width:calc(100% - 24px);margin:10px 12px calc(10px + env(safe-area-inset-bottom))}
+ body[data-ver=piloto] .pantalla,body:not([data-ver=piloto]) .celular{display:none}
+}
+@media(prefers-reduced-motion:reduce){.btn,.pest button{transition:none}}
+
+.capa{position:absolute;left:0;top:0;width:390px;height:800px;transform-origin:0 0;pointer-events:none;font-size:15px;color:#1d2733}
+.aviso{pointer-events:auto;position:absolute;left:10px;right:10px;top:12px;display:grid;grid-template-columns:40px 1fr;gap:2px 12px;align-items:center;text-align:left;font:inherit;color:inherit;border:0;border-radius:20px;padding:13px 14px;background:#fff;box-shadow:0 10px 34px rgba(16,24,32,.3);cursor:pointer;transform:translateY(-150%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s,visibility 0s .45s}
+.aviso.sale{transform:none;opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s}
+.aviso i,.correo i{grid-row:1/3;width:40px;height:40px;border-radius:12px;background:#1b5c9e;display:grid;place-items:center}
+.aviso svg,.correo i svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.aviso b,.aviso span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.aviso span{color:#52606f;font-size:14px}
+.correo{pointer-events:auto;position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;overflow:auto}
+.correo header{display:flex;align-items:center;gap:8px;padding:12px 8px;border-bottom:1px solid #e4e9ee;font-weight:700;font-size:17px}
+.correo header button{font:700 26px Roboto,sans-serif;line-height:1;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#113c66;cursor:pointer}
+.correo h2{font-size:21px;line-height:1.25;margin:20px 20px 14px}
+.correo .quienes{display:grid;grid-template-columns:40px 1fr;gap:0 12px;margin:0 20px 18px;font-size:14px;color:#52606f}.correo .quienes b{color:#1d2733;font-size:15px}
+.correo p.texto{display:block;text-align:left;color:#1d2733;max-width:none;white-space:pre-line;overflow-wrap:anywhere;margin:0 20px 24px;line-height:1.55;font-size:16px}
+.nuevo{position:absolute;left:50%;bottom:22px;display:flex;align-items:center;gap:16px;padding:12px 14px 12px 20px;border-radius:14px;background:#113c66;color:#fff;font-size:15px;line-height:1.4;box-shadow:0 14px 36px rgba(16,40,63,.4);transform:translate(-50%,160%);opacity:0;visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s,visibility 0s .45s;width:max-content;max-width:calc(100% - 28px)}
+.nuevo.sale{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .3s}
+.nuevo button{font:700 15px Roboto,sans-serif;color:#10283f;background:#e5b225;border:0;border-radius:9px;min-height:44px;padding:0 16px;cursor:pointer;flex:none}
+.celular .botones{justify-content:center;flex-wrap:nowrap;min-height:46px}
+.pest button.hay::after{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#d23b2f;margin-left:7px;vertical-align:1px}
+@media(max-width:900px){.celular .botones{min-height:0}.capa{width:100%;height:100%;transform:none!important}.celular .botones{width:100%}.celular .botones[hidden]{display:none}.nuevo{bottom:92px}}
+@media(prefers-reduced-motion:reduce){.aviso,.nuevo{transition:none!important}}
+</style>
+</head>
+<body data-ver="empresa">
+<main class="hoja">
+ <header class="cabeza">
+  <div class="tira"><a href="https://www.geotechnoingenieria.com.co/plataforma/">‹ Volver</a><button type="button" class="otra">Empezar de nuevo</button></div>
+  <div><a class="volver" href="https://www.geotechnoingenieria.com.co/plataforma/">‹ Volver a los productos</a>
+  <h1>Marketplace de pilotos</h1>
+  <p class="intro">Quien necesita un dron encuentra al piloto en el mapa y le pide una cotización. Úselo aquí mismo.</p></div>
+  <div class="pest" role="tablist" aria-label="Qué quiere ver">
+   <button type="button" role="tab" data-ver="empresa" aria-selected="true">Quien busca</button>
+   <button type="button" role="tab" data-ver="piloto" aria-selected="false">El piloto</button>
+  </div>
+ </header>
+ <section class="pantalla"><div class="monitor"><iframe title="Marketplace, pantalla de quien busca un piloto"></iframe>
+  <div class="nuevo" role="status"><span></span><button type="button">Verlo en el mapa</button></div></div></section>
+ <section class="celular"><div class="aparato"><iframe title="Celular del piloto"></iframe>
+  <div class="capa"><button type="button" class="aviso"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></i><b></b><span></span></button>
+   <article class="correo" hidden><header><button type="button" aria-label="Cerrar el correo">‹</button>Correo</header><h2></h2>
+    <div class="quienes"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></i><b>Atlas de Pilotos</b><span></span></div><p class="texto"></p></article></div></div>
+  <p><b>El celular del piloto.</b> Aquí crea su perfil y recibe las solicitudes.</p>
+  <div class="botones"><button type="button" class="btn ver" hidden>Ver la solicitud</button></div></section>
+ <footer class="pie">
+  <ul><li><b>Busque:</b> escriba su ciudad arriba del mapa.</li><li><b>Pida una cotización:</b> abra un perfil. La solicitud llega al celular.</li><li><b>Sume un piloto:</b> créelo en el celular y aparecerá en el mapa.</li></ul>
+  <button type="button" class="btn otra">Empezar de nuevo</button>
+  <p class="nota">Los pilotos, las reseñas y los trabajos son inventados. No se envía ningún mensaje y nada de lo que escriba se guarda.</p>
+ </footer>
+</main>
+<script src="app/servidor.js"></script>
+<script>
+(function(){
+ var q=function(s){return document.querySelector(s)},chico=matchMedia('(max-width:900px)'),M=q('.monitor'),A=q('.aparato'),fm=q('.monitor iframe'),fa=q('.aparato iframe'),capa=q('.capa'),aviso=q('.aviso'),ver='empresa',ultimo=null,donde=null,t1,t2;
+ function talla(){
+  if(chico.matches){[fm,fa].forEach(function(f){f.style.cssText='width:100%;height:100%'});M.style.cssText=A.style.cssText=capa.style.cssText='';return}
+  var c=q('.celular'),alto=Math.max(380,c.clientHeight-118),e=Math.min(1,(alto-16)/800);A.style.width=390*e+16+'px';A.style.height=800*e+16+'px';fa.style.cssText='height:800px;transform:scale('+e+')';capa.style.cssText='transform:scale('+e+')';
+  var p=q('.pantalla'),w=p.clientWidth-18,h=p.clientHeight-22,an=Math.max(w,1180),z=w/an;M.style.width=w+18+'px';M.style.height=h+18+'px';fm.style.cssText='width:'+an+'px;height:'+h/z+'px;transform:scale('+z+')'}
+ function mostrar(v){ver=v;document.body.dataset.ver=v;document.querySelectorAll('.pest button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.ver===v);if(b.dataset.ver===v)b.classList.remove('hay')})}
+ function abrir(){if(!ultimo)return;clearTimeout(t1);aviso.classList.remove('sale');q('.correo h2').textContent=ultimo.asunto;q('.quienes span').textContent='para '+ultimo.para;q('.texto').textContent=ultimo.texto;q('.correo').hidden=false;botones()}
+ function cerrar(){q('.correo').hidden=true;botones()}
+ function botones(){q('.btn.ver').hidden=!ultimo||!q('.correo').hidden}
+ function decir(f,n,x){try{f.contentWindow.dispatchEvent(new f.contentWindow.CustomEvent(n,{detail:x}))}catch(e){}}
+ ATLAS.alCambiar(function(x){
+  if(x.tipo==='correo'){ultimo=x.correo;cerrar();aviso.querySelector('b').textContent=ultimo.asunto;aviso.querySelector('span').textContent='Para '+ultimo.para+' · toque para leerlo';aviso.classList.add('sale');clearTimeout(t1);t1=setTimeout(function(){aviso.classList.remove('sale')},12000);if(ver!=='piloto')q('.pest [data-ver=piloto]').classList.add('hay')}
+  if(x.tipo==='perfil'||x.tipo==='cambio'){decir(fm,'atlas-cambio')}
+  if(x.tipo==='perfil'){donde=x.piloto;q('.nuevo span').textContent=x.nuevo?donde.displayName+' ya aparece en '+donde.city+'.':donde.displayName+' actualizó su perfil.';q('.nuevo').classList.add('sale');clearTimeout(t2);t2=setTimeout(function(){q('.nuevo').classList.remove('sale')},15000);if(ver!=='empresa')q('.pest [data-ver=empresa]').classList.add('hay')}
+  botones()});
+ aviso.addEventListener('click',abrir);q('.btn.ver').addEventListener('click',abrir);q('.correo header button').addEventListener('click',cerrar);
+ q('.nuevo button').addEventListener('click',function(){q('.nuevo').classList.remove('sale');decir(fm,'atlas-ir',{piloto:donde,lugar:{id:0,name:donde.city,kind:'city',countryCode:donde.countryCode,countryName:donde.countryName,lon:donde.lon,lat:donde.lat,bbox:[donde.lon-.12,donde.lat-.12,donde.lon+.12,donde.lat+.12]}})});
+ document.querySelectorAll('.pest button').forEach(function(b){b.addEventListener('click',function(){mostrar(b.dataset.ver)})});
+ function empezar(){Object.keys(sessionStorage).forEach(function(k){if(k.indexOf('atlas.')===0)sessionStorage.removeItem(k)});ATLAS.reiniciar();ultimo=donde=null;aviso.classList.remove('sale');q('.nuevo').classList.remove('sale');q('.correo').hidden=true;document.querySelectorAll('.hay').forEach(function(b){b.classList.remove('hay')});mostrar('empresa');
+  var n=Date.now();fm.contentWindow.location.replace(new URL('app/index.html?r='+n,location.href));fa.contentWindow.location.replace(new URL('app/index.html?piloto=1&r='+n,location.href))}
+ document.querySelectorAll('.otra').forEach(function(b){b.addEventListener('click',empezar)});
+ addEventListener('resize',talla);chico.addEventListener('change',talla);talla();empezar();if(document.fonts)document.fonts.ready.then(talla);
+})();
+</script>
+</body>
+</html>
